@@ -1,30 +1,34 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
-
-import { Colors } from '@/constants/theme';
+import { useResolveClassNames } from 'uniwind';
 
 export default function AppTabs() {
-    const scheme = useColorScheme();
-    const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+    const background = useResolveClassNames('bg-surface dark:bg-surface-dark') as {
+        backgroundColor?: string;
+    };
+    const indicator = useResolveClassNames('bg-brand-green-soft dark:bg-white/10') as {
+        backgroundColor?: string;
+    };
+    const selected = useResolveClassNames('text-brand-navy dark:text-white') as {
+        color?: string;
+    };
 
     return (
         <NativeTabs
-            backgroundColor={colors.background}
-            indicatorColor={colors.backgroundElement}
-            labelStyle={{ selected: { color: colors.text } }}
+            backgroundColor={background.backgroundColor}
+            indicatorColor={indicator.backgroundColor}
+            labelStyle={{ selected: { color: selected.color } }}
         >
             <NativeTabs.Trigger name="index">
-                <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+                <NativeTabs.Trigger.Label>Inicio</NativeTabs.Trigger.Label>
                 <NativeTabs.Trigger.Icon
                     src={require('@/assets/images/tabIcons/home.png')}
                     renderingMode="template"
                 />
             </NativeTabs.Trigger>
-
             <NativeTabs.Trigger name="notes">
                 <NativeTabs.Trigger.Label>Notas</NativeTabs.Trigger.Label>
                 <NativeTabs.Trigger.Icon
-                    src={require('@/assets/images/tabIcons/explore.png')}
+                    src={require('@/assets/images/tabIcons/notes.png')}
                     renderingMode="template"
                 />
             </NativeTabs.Trigger>

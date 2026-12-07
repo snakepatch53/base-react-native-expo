@@ -12,7 +12,7 @@ reglas de ESLint vienen del repositorio, no del perfil.
 
 Enlace del perfil del curso:
 
-<https://vscode.dev/profile/github/4ac26b0fbbab6728144b30ae998205d5>
+<https://vscode.dev/profile/github/8e256a1639f9993fb574151dab6a454d>
 
 1. Abre el enlace en el navegador.
 2. Pulsa **Continue**.
@@ -25,8 +25,9 @@ Enlace del perfil del curso:
 
 - **Tema:** Palenight Operator.
 - **Iconos:** Material Icon Theme.
-- **Extensiones:** ESLint, Prettier, Expo Tools, EditorConfig, YAML, GitHub
-  Actions, Live Share, Easy CodeSnap y el paquete de idioma español.
+- **Extensiones:** ESLint, Prettier, Expo Tools, EditorConfig, Tailwind CSS
+  IntelliSense, YAML, GitHub Actions, Live Share, Easy CodeSnap y el paquete de
+  idioma español.
 - **Ajustes de interfaz:** sidebar a la derecha, minimap desactivado, Cascadia
   Code como fuente, file nesting.
 

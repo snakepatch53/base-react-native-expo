@@ -1,4 +1,5 @@
 const { getDefaultConfig } = require('expo/metro-config');
+const { withUniwindConfig } = require('uniwind/metro');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
@@ -15,4 +16,8 @@ config.server.enhanceMiddleware = (middleware) => {
     };
 };
 
-module.exports = config;
+// Uniwind debe ser la capa más externa del config de Metro.
+module.exports = withUniwindConfig(config, {
+    cssEntryFile: './src/global.css',
+    dtsFile: './src/uniwind-types.d.ts',
+});

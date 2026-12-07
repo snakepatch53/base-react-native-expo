@@ -1,12 +1,14 @@
-# Base React Native + Expo
+# Base React Native + Expo · IST Sucúa
 
-Proyecto base para el curso. Todos los estudiantes clonan este repositorio y
+Proyecto base para la carrera de **Desarrollo de Software** del Instituto
+Superior Tecnológico Sucúa. Todos los estudiantes clonan este repositorio y
 trabajan con exactamente las mismas versiones de Node, pnpm, Expo, React Native
 y TypeScript.
 
 - **Expo SDK:** 58.1.1
 - **React Native:** 0.88.1
 - **React:** 19.3.0
+- **Estilos:** Uniwind + Tailwind CSS 4
 - **Node:** 24.15.0
 - **pnpm:** 12.18.0
 
@@ -14,15 +16,16 @@ La matriz completa y las reglas de actualización están en
 [`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
 está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). El perfil de
 VS Code y la instalación de la fuente Cascadia Code están en
-[`docs/vscode-perfil.md`](docs/vscode-perfil.md). El patrón de persistencia
-local está en [`docs/sqlite.md`](docs/sqlite.md).
+[`docs/vscode-perfil.md`](docs/vscode-perfil.md). Las convenciones de estilos
+están en [`docs/estilos.md`](docs/estilos.md) y el patrón de persistencia local
+en [`docs/sqlite.md`](docs/sqlite.md).
 
 ## Requisitos
 
 - Node.js 24 (ver `.nvmrc`)
 - pnpm 12 (vía Corepack)
 - Un navegador, y opcionalmente Expo Go en el celular
-- Opcional: [perfil de VS Code del curso](https://vscode.dev/profile/github/4ac26b0fbbab6728144b30ae998205d5)
+- Opcional: [perfil de VS Code del curso](https://vscode.dev/profile/github/8e256a1639f9993fb574151dab6a454d)
 
 No hace falta Xcode, Android Studio ni JDK: la app se ejecuta en la web o en
 Expo Go.
@@ -64,15 +67,32 @@ debería integrarse.
 src/app/          rutas de Expo Router (cada archivo es una pantalla)
 src/components/   componentes reutilizables
 src/db/           base de datos SQLite: migraciones y consultas
-src/hooks/        hooks compartidos
-src/constants/    tema y constantes
+src/global.css    Tailwind + Uniwind + tokens de la marca
 assets/           imágenes, iconos y splash
 docs/             documentación del proyecto
 scripts/          guardia de pnpm
+metro.config.js   Metro: SQLite en web + Uniwind
 ```
 
 `ios/` y `android/` no existen en el repositorio: se generan con Continuous
 Native Generation. No los crees ni los edites a mano.
+
+## Estilos
+
+Toda la interfaz usa **Tailwind CSS 4** con **Uniwind**, directamente en el
+prop `className`. No hay `StyleSheet.create` en el proyecto.
+
+```tsx
+<View className="rounded-2xl bg-white p-4 dark:bg-card-dark">
+    <Text className="text-base text-ink dark:text-ink-dark">Hola</Text>
+</View>
+```
+
+- Tokens de la institución en `src/global.css` (`@theme`).
+- Modo claro/oscuro con `dark:`.
+- Componentes de terceros con `withUniwind` (por ejemplo `SafeAreaView`).
+
+Convenciones completas: [`docs/estilos.md`](docs/estilos.md).
 
 ## Persistencia local
 
@@ -95,6 +115,8 @@ Guía completa: [`docs/sqlite.md`](docs/sqlite.md).
 3. Solo librerías compatibles con Expo Go. Si necesitas una librería nativa,
    habla con el docente antes de instalarla.
 4. No subir `.env`: usa `.env.example` como plantilla.
+5. Estilos con Tailwind (`className`). No agregues `StyleSheet.create` ni
+   colores hexadecimales fuera de `src/global.css`.
 
 ## Nota sobre Expo Go
 

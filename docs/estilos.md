@@ -1,0 +1,134 @@
+# Estilos con Tailwind (Uniwind)
+
+La app usa **Tailwind CSS 4** mediante **Uniwind**. No hay `StyleSheet.create` en
+el proyecto: todos los estilos se escriben con clases en el prop `className`.
+
+```tsx
+<View className="rounded-2xl bg-white p-4 dark:bg-card-dark">
+    <Text className="text-base text-ink dark:text-ink-dark">Hola</Text>
+</View>
+```
+
+Uniwind traduce las clases a estilos de React Native en tiempo de build (Metro)
+y a CSS en web. No usa Babel ni cambia el React Compiler.
+
+## Componentes
+
+Los componentes de React Native aceptan `className` directamente:
+
+- `View`, `Text`, `Text` anidado, `Pressable`, `ScrollView`, `TextInput`,
+  `Image`, `ActivityIndicator` (color), `KeyboardAvoidingView`, `FlatList`
+  (con `contentContainerClassName`).
+
+Los componentes de terceros no lo aceptan por defecto. Se envuelven una vez:
+
+```tsx
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
+
+const StyledSafeAreaView = withUniwind(SafeAreaView);
+
+<StyledSafeAreaView className="flex-1 bg-surface dark:bg-surface-dark">
+```
+
+Si solo necesitas un objeto de estilos (por ejemplo, para una API que no acepta
+clases), usa `useResolveClassNames`:
+
+```tsx
+const icon = useResolveClassNames('text-ink-muted dark:text-ink-muted-dark') as {
+    color?: string;
+};
+
+<SymbolView tintColor={icon.color} />;
+```
+
+## Tokens de la marca
+
+Definidos en `src/global.css` dentro de `@theme`:
+
+| Token                          | Valor                 | Uso                                |
+| ------------------------------ | --------------------- | ---------------------------------- |
+| `brand-green`                  | `#009a22`             | identidad, acentos, fondos         |
+| `brand-green-dark`             | `#007a1b`             | botones y texto verde sobre blanco |
+| `brand-green-soft`             | `#e6f5ea`             | chips y fondos suaves              |
+| `brand-navy`                   | `#202986`             | títulos y enlaces                  |
+| `brand-navy-soft`              | `#e8e9f7`             | fondos suaves                      |
+| `surface` / `surface-dark`     | `#f6f8f7` / `#0b1220` | fondo de pantalla                  |
+| `card` / `card-dark`           | `#ffffff` / `#151c2c` | tarjetas                           |
+| `ink` / `ink-dark`             | `#101828` / `#f2f4f7` | texto principal                    |
+| `ink-muted` / `ink-muted-dark` | `#5b6472` / `#9aa4b2` | texto secundario                   |
+
+Para agregar un color, añade la variable en `@theme` y usa la clase:
+
+```css
+@theme {
+    --color-brand-yellow: #f5b301;
+}
+```
+
+```tsx
+<View className="bg-brand-yellow" />
+```
+
+## Modo oscuro
+
+Uniwind registra los temas `light`, `dark` y `system`. Usa el prefijo `dark:` y
+no dupliques lógica de tema en los componentes:
+
+```tsx
+<Text className="text-ink dark:text-ink-dark">Hola</Text>
+```
+
+El tema inicial sigue la apariencia del sistema (`userInterfaceStyle:
+"automatic"`). El proyecto incluye `ThemeToggle`
+(`src/components/theme-toggle.tsx`), que alterna claro → oscuro → sistema. En
+web está en la barra de navegación; en móvil, en las pantallas.
+
+Para cambiarlo desde código:
+
+```ts
+import { Uniwind } from 'uniwind';
+
+Uniwind.setTheme('dark'); // 'light' | 'dark' | 'system'
+```
+
+## Selectores de plataforma
+
+Puedes ajustar por plataforma sin `Platform.select`:
+
+```tsx
+<View className="px-4 pt-6 pb-28 web:pt-24" />
+```
+
+Disponibles: `web:`, `ios:`, `android:`, `native:` y `tv:`.
+
+## Reglas del proyecto
+
+1. **No usar `StyleSheet.create`.** Si necesitas estilos, son clases.
+2. **No construir clases dinámicamente** (`bg-${color}`). Tailwind no las
+   detecta. Usa una clase completa por rama:
+    ```tsx
+    <View className={done ? 'bg-brand-green-soft' : 'bg-card'} />
+    ```
+3. **Mantén los tokens en `global.css`.** No repitas hexadecimales en los
+   componentes.
+4. **El orden de las clases lo pone Prettier** (`prettier-plugin-tailwindcss`).
+   No lo ordenes a mano.
+5. Para props que no son `style` (colores de `TextInput`, íconos nativos), usa
+   `*ClassName` con prefijo `accent-` o `useResolveClassNames`.
+
+## Verificación
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm web
+```
+
+Si una clase no se aplica:
+
+- revisa que esté escrita completa y que el archivo esté dentro de `src/`;
+- confirma que el servidor de Metro se reinició después de cambiar `global.css`;
+- recuerda que Uniwind genera `src/uniwind-types.d.ts` al arrancar Metro. Si
+  borras ese archivo, vuelve a ejecutar `pnpm start` para regenerarlo.

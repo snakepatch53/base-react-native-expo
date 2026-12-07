@@ -4,6 +4,7 @@
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "editorconfig.editorconfig",
-        "ArthurLobo.easy-codesnap"
+        "ArthurLobo.easy-codesnap",
+        "bradlc.vscode-tailwindcss"
     ]
 }

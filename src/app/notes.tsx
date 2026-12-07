@@ -6,17 +6,17 @@ import {
     Platform,
     Pressable,
     ScrollView,
-    StyleSheet,
+    Text,
     TextInput,
     View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { createNote, deleteNote, listNotes, toggleNote, updateNote, type Note } from '@/db/notes';
-import { useTheme } from '@/hooks/use-theme';
+
+const StyledSafeAreaView = withUniwind(SafeAreaView);
 
 function toMessage(error: unknown) {
     return error instanceof Error ? error.message : 'Ocurrió un error inesperado.';
@@ -24,7 +24,6 @@ function toMessage(error: unknown) {
 
 export default function NotesScreen() {
     const db = useSQLiteContext();
-    const theme = useTheme();
 
     const [notes, setNotes] = useState<Note[]>([]);
     const [title, setTitle] = useState('');
@@ -124,232 +123,153 @@ export default function NotesScreen() {
     const canSubmit = title.trim().length > 0 && !saving;
 
     return (
-        <ThemedView style={styles.container}>
-            <SafeAreaView style={styles.safeArea}>
-                <KeyboardAvoidingView
-                    style={styles.flex}
-                    behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <StyledSafeAreaView className="flex-1 bg-surface dark:bg-surface-dark">
+            <KeyboardAvoidingView
+                className="flex-1"
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            >
+                <ScrollView
+                    contentContainerClassName="mx-auto w-full max-w-3xl gap-4 px-4 pt-6 pb-28 web:pt-24"
+                    keyboardShouldPersistTaps="handled"
                 >
-                    <ScrollView
-                        contentContainerStyle={styles.content}
-                        keyboardShouldPersistTaps="handled"
-                    >
-                        <ThemedView style={styles.header}>
-                            <ThemedText type="subtitle">Notas</ThemedText>
-                            <ThemedText type="small" themeColor="textSecondary">
+                    <View className="flex-row items-start justify-between gap-4">
+                        <View className="flex-1 gap-1">
+                            <Text className="text-3xl font-bold text-brand-navy dark:text-white">
+                                Notas
+                            </Text>
+                            <Text className="text-sm text-ink-muted dark:text-ink-muted-dark">
                                 Ejemplo de CRUD con SQLite local.
-                            </ThemedText>
-                        </ThemedView>
+                            </Text>
+                        </View>
+                        {Platform.OS !== 'web' && <ThemeToggle />}
+                    </View>
 
-                        <ThemedView type="backgroundElement" style={styles.form}>
-                            <TextInput
-                                value={title}
-                                onChangeText={setTitle}
-                                onSubmitEditing={handleSubmit}
-                                returnKeyType="done"
-                                placeholder="Título"
-                                placeholderTextColor={theme.textSecondary}
-                                style={[
-                                    styles.input,
-                                    { color: theme.text, borderColor: theme.backgroundSelected },
-                                ]}
-                                accessibilityLabel="Título de la nota"
-                            />
+                    <View className="gap-3 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/10 dark:bg-card-dark">
+                        <TextInput
+                            value={title}
+                            onChangeText={setTitle}
+                            onSubmitEditing={handleSubmit}
+                            returnKeyType="done"
+                            placeholder="Título"
+                            placeholderTextColorClassName="accent-ink-muted dark:accent-ink-muted-dark"
+                            className="rounded-xl border border-black/10 bg-surface px-4 py-3 text-base text-ink dark:border-white/10 dark:bg-white/5 dark:text-ink-dark"
+                            accessibilityLabel="Título de la nota"
+                        />
 
-                            <TextInput
-                                value={body}
-                                onChangeText={setBody}
-                                placeholder="Descripción (opcional)"
-                                placeholderTextColor={theme.textSecondary}
-                                multiline
-                                style={[
-                                    styles.input,
-                                    styles.multiline,
-                                    { color: theme.text, borderColor: theme.backgroundSelected },
-                                ]}
-                                accessibilityLabel="Descripción de la nota"
-                            />
+                        <TextInput
+                            value={body}
+                            onChangeText={setBody}
+                            placeholder="Descripción (opcional)"
+                            placeholderTextColorClassName="accent-ink-muted dark:accent-ink-muted-dark"
+                            multiline
+                            textAlignVertical="top"
+                            className="min-h-24 rounded-xl border border-black/10 bg-surface px-4 py-3 text-base text-ink dark:border-white/10 dark:bg-white/5 dark:text-ink-dark"
+                            accessibilityLabel="Descripción de la nota"
+                        />
 
-                            <View style={styles.formActions}>
-                                {editingId !== null && (
-                                    <Pressable
-                                        onPress={resetForm}
-                                        accessibilityRole="button"
-                                        style={styles.secondaryButton}
-                                    >
-                                        <ThemedText type="smallBold" themeColor="textSecondary">
-                                            Cancelar
-                                        </ThemedText>
-                                    </Pressable>
-                                )}
-
+                        <View className="flex-row items-center justify-end gap-2">
+                            {editingId !== null && (
                                 <Pressable
-                                    onPress={handleSubmit}
-                                    disabled={!canSubmit}
+                                    onPress={resetForm}
                                     accessibilityRole="button"
-                                    style={[styles.primaryButton, !canSubmit && styles.disabled]}
+                                    className="rounded-xl px-3 py-2 active:opacity-70"
                                 >
-                                    <ThemedText type="smallBold" style={styles.primaryLabel}>
-                                        {editingId === null ? 'Agregar' : 'Guardar'}
-                                    </ThemedText>
+                                    <Text className="text-sm font-semibold text-ink-muted dark:text-ink-muted-dark">
+                                        Cancelar
+                                    </Text>
                                 </Pressable>
-                            </View>
-
-                            {error && (
-                                <ThemedText type="small" style={styles.error}>
-                                    {error}
-                                </ThemedText>
                             )}
-                        </ThemedView>
 
-                        {loading ? (
-                            <ActivityIndicator />
-                        ) : notes.length === 0 ? (
-                            <ThemedText themeColor="textSecondary">
-                                No hay notas todavía. Crea la primera arriba.
-                            </ThemedText>
-                        ) : (
-                            notes.map((note) => (
-                                <ThemedView
-                                    key={note.id}
-                                    type="backgroundElement"
-                                    style={styles.note}
+                            <Pressable
+                                onPress={handleSubmit}
+                                disabled={!canSubmit}
+                                accessibilityRole="button"
+                                className={
+                                    canSubmit
+                                        ? 'rounded-xl bg-brand-green-dark px-5 py-3 active:bg-brand-green'
+                                        : 'rounded-xl bg-brand-green-dark/40 px-5 py-3'
+                                }
+                            >
+                                <Text className="text-sm font-semibold text-white">
+                                    {editingId === null ? 'Agregar' : 'Guardar'}
+                                </Text>
+                            </Pressable>
+                        </View>
+
+                        {error && (
+                            <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text>
+                        )}
+                    </View>
+
+                    {loading ? (
+                        <ActivityIndicator color="#009a22" />
+                    ) : notes.length === 0 ? (
+                        <Text className="text-base text-ink-muted dark:text-ink-muted-dark">
+                            No hay notas todavía. Crea la primera arriba.
+                        </Text>
+                    ) : (
+                        notes.map((note) => (
+                            <View
+                                key={note.id}
+                                className="gap-2 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/10 dark:bg-card-dark"
+                            >
+                                <Pressable
+                                    onPress={() => handleToggle(note)}
+                                    accessibilityRole="checkbox"
+                                    accessibilityState={{ checked: note.done }}
+                                    className="gap-1 active:opacity-70"
                                 >
-                                    <Pressable
-                                        onPress={() => handleToggle(note)}
-                                        accessibilityRole="checkbox"
-                                        accessibilityState={{ checked: note.done }}
-                                        style={styles.noteMain}
+                                    <Text
+                                        className={
+                                            note.done
+                                                ? 'text-base text-ink-muted line-through dark:text-ink-muted-dark'
+                                                : 'text-base font-medium text-ink dark:text-ink-dark'
+                                        }
                                     >
-                                        <ThemedText
-                                            type="small"
-                                            themeColor={note.done ? 'textSecondary' : 'text'}
-                                            style={note.done && styles.done}
-                                        >
-                                            {note.done ? '✓' : '○'} {note.title}
-                                        </ThemedText>
+                                        {note.done ? '✓' : '○'} {note.title}
+                                    </Text>
 
-                                        {note.body ? (
-                                            <ThemedText
-                                                type="small"
-                                                themeColor="textSecondary"
-                                                style={note.done && styles.done}
-                                            >
-                                                {note.body}
-                                            </ThemedText>
-                                        ) : null}
+                                    {note.body ? (
+                                        <Text
+                                            className={
+                                                note.done
+                                                    ? 'text-sm text-ink-muted line-through dark:text-ink-muted-dark'
+                                                    : 'text-sm text-ink-muted dark:text-ink-muted-dark'
+                                            }
+                                        >
+                                            {note.body}
+                                        </Text>
+                                    ) : null}
+                                </Pressable>
+
+                                <View className="flex-row justify-end gap-4">
+                                    <Pressable
+                                        onPress={() => handleEdit(note)}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={`Editar ${note.title}`}
+                                        className="active:opacity-70"
+                                    >
+                                        <Text className="text-sm font-medium text-brand-navy dark:text-brand-green-soft">
+                                            Editar
+                                        </Text>
                                     </Pressable>
 
-                                    <View style={styles.noteActions}>
-                                        <Pressable
-                                            onPress={() => handleEdit(note)}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={`Editar ${note.title}`}
-                                        >
-                                            <ThemedText type="link">Editar</ThemedText>
-                                        </Pressable>
-
-                                        <Pressable
-                                            onPress={() => handleDelete(note)}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={`Eliminar ${note.title}`}
-                                        >
-                                            <ThemedText type="link" style={styles.delete}>
-                                                Eliminar
-                                            </ThemedText>
-                                        </Pressable>
-                                    </View>
-                                </ThemedView>
-                            ))
-                        )}
-                    </ScrollView>
-                </KeyboardAvoidingView>
-            </SafeAreaView>
-        </ThemedView>
+                                    <Pressable
+                                        onPress={() => handleDelete(note)}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={`Eliminar ${note.title}`}
+                                        className="active:opacity-70"
+                                    >
+                                        <Text className="text-sm font-medium text-red-600 dark:text-red-400">
+                                            Eliminar
+                                        </Text>
+                                    </Pressable>
+                                </View>
+                            </View>
+                        ))
+                    )}
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </StyledSafeAreaView>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        flexDirection: 'row',
-    },
-    safeArea: {
-        flex: 1,
-        width: '100%',
-        maxWidth: MaxContentWidth,
-        paddingHorizontal: Spacing.three,
-    },
-    flex: {
-        flex: 1,
-    },
-    content: {
-        gap: Spacing.three,
-        paddingTop: Spacing.four,
-        paddingBottom: BottomTabInset + Spacing.four,
-    },
-    header: {
-        gap: Spacing.one,
-    },
-    form: {
-        gap: Spacing.two,
-        padding: Spacing.three,
-        borderRadius: Spacing.three,
-    },
-    input: {
-        borderWidth: 1,
-        borderRadius: Spacing.two,
-        paddingHorizontal: Spacing.three,
-        paddingVertical: Spacing.two,
-        fontSize: 16,
-    },
-    multiline: {
-        minHeight: 80,
-        textAlignVertical: 'top',
-    },
-    formActions: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        gap: Spacing.two,
-    },
-    primaryButton: {
-        backgroundColor: '#3c87f7',
-        paddingHorizontal: Spacing.four,
-        paddingVertical: Spacing.two,
-        borderRadius: Spacing.two,
-    },
-    primaryLabel: {
-        color: '#ffffff',
-    },
-    secondaryButton: {
-        paddingHorizontal: Spacing.three,
-        paddingVertical: Spacing.two,
-    },
-    disabled: {
-        opacity: 0.5,
-    },
-    error: {
-        color: '#d92d20',
-    },
-    note: {
-        gap: Spacing.two,
-        padding: Spacing.three,
-        borderRadius: Spacing.three,
-    },
-    noteMain: {
-        gap: Spacing.one,
-    },
-    noteActions: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        gap: Spacing.three,
-    },
-    done: {
-        textDecorationLine: 'line-through',
-    },
-    delete: {
-        color: '#d92d20',
-    },
-});

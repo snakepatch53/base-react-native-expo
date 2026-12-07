@@ -10,15 +10,15 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+This repository uses **pnpm** (enforced by `preinstall`). Use the scripts in
+`package.json` instead of `npx`:
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+pnpm expo install <package>  # resolves SDK-compatible versions
+pnpm start                    # dev server
+pnpm lint                     # ESLint
+pnpm typecheck                # tsc --noEmit
+pnpm doctor                   # expo-doctor
 ```
 
 Run lint and typecheck before declaring any task done.
@@ -33,6 +33,17 @@ Run lint and typecheck before declaring any task done.
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
 Docs: https://docs.expo.dev/eas/index.md
+
+## Styling
+
+- All styling uses **Tailwind CSS 4 via Uniwind** with the `className` prop. Do
+  not add `StyleSheet.create`, themed wrapper components, or hardcoded brand hex
+  values in components.
+- Brand tokens live in `src/global.css` (`@theme`): `brand-green`,
+  `brand-navy`, `surface`, `card`, `ink`, etc.
+- Use `dark:` variants for dark mode; do not branch on color scheme for styles.
+- Wrap third-party components with `withUniwind` when they need `className`.
+- Docs: `docs/estilos.md` and https://docs.uniwind.dev/llms.txt
 
 ## Rules
 

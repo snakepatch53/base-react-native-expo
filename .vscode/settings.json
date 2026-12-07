@@ -1,5 +1,4 @@
 {
-    "editor.fontLigatures": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true,
     "editor.insertSpaces": true,
@@ -8,5 +7,23 @@
         "source.fixAll.eslint": "explicit"
     },
     "eslint.useFlatConfig": true,
-    "typescript.tsdk": "node_modules/typescript/lib"
+    "files.associations": {
+        "*.css": "tailwindcss"
+    },
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "tailwindCSS.classAttributes": [
+        "class",
+        "className",
+        "headerClassName",
+        "contentContainerClassName",
+        "columnWrapperClassName",
+        "imageClassName",
+        "placeholderClassName",
+        "placeholderTextColorClassName",
+        "cursorColorClassName",
+        "selectionColorClassName",
+        "ListHeaderComponentClassName",
+        "ListFooterComponentClassName"
+    ],
+    "tailwindCSS.classFunctions": ["useResolveClassNames"]
 }

@@ -1,10 +1,18 @@
-:root {
-    --font-display:
-        Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-        Segoe UI Symbol, Noto Color Emoji;
-    --font-mono:
-        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New,
-        monospace;
-    --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-    --font-serif: Georgia, 'Times New Roman', serif;
+@import 'tailwindcss';
+@import 'uniwind';
+
+@theme {
+    --color-brand-green: #009a22;
+    --color-brand-green-dark: #007a1b;
+    --color-brand-green-soft: #e6f5ea;
+    --color-brand-navy: #202986;
+    --color-brand-navy-soft: #e8e9f7;
+    --color-surface: #f6f8f7;
+    --color-surface-dark: #0b1220;
+    --color-card: #ffffff;
+    --color-card-dark: #151c2c;
+    --color-ink: #101828;
+    --color-ink-muted: #5b6472;
+    --color-ink-dark: #f2f4f7;
+    --color-ink-muted-dark: #9aa4b2;
 }

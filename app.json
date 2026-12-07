@@ -1,21 +1,21 @@
 {
     "expo": {
-        "name": "base-react-native-expo",
-        "slug": "base-react-native-expo",
+        "name": "IST Sucúa",
+        "slug": "ist-sucua",
         "version": "1.0.0",
         "orientation": "portrait",
         "icon": "./assets/images/icon.png",
-        "scheme": "basereactnativeexpo",
+        "scheme": "istsucua",
         "userInterfaceStyle": "automatic",
         "ios": {
-            "icon": "./assets/expo.icon"
+            "bundleIdentifier": "ec.edu.istsucua.app"
         },
         "android": {
+            "package": "ec.edu.istsucua.app",
             "adaptiveIcon": {
-                "backgroundColor": "#E6F4FE",
-                "foregroundImage": "./assets/images/android-icon-foreground.png",
-                "backgroundImage": "./assets/images/android-icon-background.png",
-                "monochromeImage": "./assets/images/android-icon-monochrome.png"
+                "backgroundColor": "#009A22",
+                "foregroundImage": "./assets/images/adaptive-icon-foreground.png",
+                "monochromeImage": "./assets/images/adaptive-icon-monochrome.png"
             },
             "predictiveBackGestureEnabled": false
         },
@@ -28,9 +28,9 @@
             [
                 "expo-splash-screen",
                 {
-                    "backgroundColor": "#208AEF",
+                    "backgroundColor": "#009A22",
                     "image": "./assets/images/splash-icon.png",
-                    "imageWidth": 76
+                    "imageWidth": 160
                 }
             ],
             "expo-sqlite"

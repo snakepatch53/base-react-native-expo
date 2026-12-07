@@ -201,6 +201,9 @@ El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
    abrirán en Expo Go.
 4. **No subas `.env`.** Usa `.env.example` como plantilla.
 5. Antes de hacer commit: `pnpm typecheck && pnpm lint`.
+6. **Estilos con Tailwind.** Usa `className` y los tokens de
+   `src/global.css`. No agregues `StyleSheet.create` ni hexadecimales sueltos.
+   Guía: [`docs/estilos.md`](estilos.md).
 
 ---
 
