@@ -14,6 +14,9 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | TypeScript  | `6.0.3`            | `package.json`                         |
 | ESLint      | `9.39.5`           | `package.json`                         |
 | Prettier    | `3.10.2`           | `package.json`                         |
+| Jest        | `30.5.2`           | `package.json`                         |
+| jest-expo   | `58.0.16`          | `package.json`                         |
+| RNTL        | `14.1.1`           | `package.json`                         |
 
 ## SDK de la aplicación
 

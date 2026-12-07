@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images/ist-logo-white.png" />
+    <img src="assets/images/ist-logo.png" alt="Instituto Superior Tecnológico Sucúa" width="140" />
+  </picture>
+</p>
+
 # Base React Native + Expo · IST Sucúa
 
 Proyecto base para la carrera de **Desarrollo de Software** del Instituto
@@ -12,16 +19,30 @@ y TypeScript.
 - **Node:** 24.15.0
 - **pnpm:** 12.18.0
 
-La matriz completa y las reglas de actualización están en
-[`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
-está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). La
-arquitectura y las reglas de carpetas están en
-[`docs/arquitectura.md`](docs/arquitectura.md). El perfil de VS Code y la
-instalación de la fuente Cascadia Code están en
-[`docs/vscode-perfil.md`](docs/vscode-perfil.md). Las convenciones de estilos
-están en [`docs/estilos.md`](docs/estilos.md), el patrón de persistencia local
-en [`docs/sqlite.md`](docs/sqlite.md) y las convenciones de estado en
-[`docs/estado.md`](docs/estado.md).
+## Documentación
+
+| Documento                                         | Qué encontrarás                                     | Para              |
+| ------------------------------------------------- | --------------------------------------------------- | ----------------- |
+| [Guía para estudiantes](docs/guia-estudiantes.md) | Instalación, ejecución, Expo Go y problemas comunes | Estudiantes       |
+| [Arquitectura](docs/arquitectura.md)              | Capas, rutas guest/auth, features y reglas          | Docente / agentes |
+| [Estilos](docs/estilos.md)                        | Uniwind, tokens, iconos, imports y modo oscuro      | Todos             |
+| [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia          | Intermedio        |
+| [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                   | Intermedio        |
+| [Tests](docs/testing.md)                          | Jest, RNTL, ejemplos y mocking                      | Todos             |
+| [Versiones](docs/versions.md)                     | Matriz de versiones y proceso de upgrade            | Docente           |
+| [Perfil de VS Code](docs/vscode-perfil.md)        | Perfil, Cascadia Code y extensiones                 | Estudiantes       |
+
+**Rutas rápidas**
+
+- Primera vez → [Guía para estudiantes](docs/guia-estudiantes.md).
+- Crear una pantalla o CRUD → [Arquitectura](docs/arquitectura.md) + skill
+  `add-feature`.
+- Tocar la base de datos → [SQLite](docs/sqlite.md) + skill `sqlite-migration`.
+- Login o sesión → [Estado](docs/estado.md) + skill `auth-session`.
+- Actualizar el SDK → [Versiones](docs/versions.md).
+
+**Para agentes de IA:** `AGENTS.md` y las skills en `.opencode/skills`
+(`project-architecture`, `add-feature`, `sqlite-migration`, `auth-session`).
 
 ## Requisitos
 
@@ -61,12 +82,13 @@ real ocupa toda la pantalla.
 pnpm typecheck     # TypeScript
 pnpm lint          # ESLint
 pnpm format:check  # Prettier
+pnpm test          # Jest + Testing Library
 pnpm doctor        # expo-doctor
 ```
 
-Los cuatro comandos se ejecutan automáticamente en cada push y pull request
+Los cinco comandos se ejecutan automáticamente en cada push y pull request
 mediante GitHub Actions (`.github/workflows/ci.yml`). Si fallan, el cambio no
-debería integrarse.
+debería integrarse. También puedes ejecutar todo junto con `pnpm check`.
 
 ## Estructura
 

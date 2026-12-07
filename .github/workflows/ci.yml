@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
     quality:
-        name: Typecheck, lint y expo-doctor
+        name: Typecheck, lint, tests y expo-doctor
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -29,4 +29,5 @@ jobs:
             - run: pnpm typecheck
             - run: pnpm lint
             - run: pnpm format:check
+            - run: pnpm test
             - run: pnpm doctor

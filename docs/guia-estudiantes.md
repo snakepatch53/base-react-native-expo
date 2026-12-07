@@ -146,12 +146,14 @@ El túnel funciona desde cualquier red, pero es más lento.
 | `pnpm lint`      | Revisar el código con ESLint                   |
 | `pnpm lint:fix`  | Corregir automáticamente lo que se pueda       |
 | `pnpm format`    | Formatear todo con Prettier                    |
+| `pnpm test`      | Ejecutar los tests con Jest                    |
+| `pnpm check`     | Typecheck + lint + formato + tests             |
 | `pnpm doctor`    | Diagnosticar problemas de dependencias/entorno |
 
 Antes de entregar una práctica:
 
 ```bash
-pnpm typecheck && pnpm lint && pnpm format:check
+pnpm check
 ```
 
 ---

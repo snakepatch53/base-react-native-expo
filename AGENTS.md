@@ -78,6 +78,15 @@ Docs: https://docs.expo.dev/eas/index.md
   Screens should not import `expo-sqlite` or query the DB directly.
 - Docs: `docs/estado.md`
 
+## Testing
+
+- Tests use **jest-expo**, **Jest 30** and **@testing-library/react-native 14**.
+- Colocate them in `__tests__/*-test.ts` or `__tests__/*-test.tsx`.
+- Cover pure logic and component behavior. `jest-expo` mocks native modules;
+  mock `expo-sqlite` for data hooks.
+- Run `pnpm test` (or `pnpm check` for everything) before finishing.
+- Docs: `docs/testing.md`
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.

@@ -1,13 +1,6 @@
 import { Text, View } from 'react-native';
 
-function initials(name: string) {
-    return name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0]?.toUpperCase() ?? '')
-        .join('');
-}
+import { getInitials } from '@/lib/format';
 
 type AvatarProps = {
     name: string;
@@ -22,7 +15,7 @@ export function Avatar({ name, size = 44 }: AvatarProps) {
             accessibilityLabel={`Avatar de ${name}`}
         >
             <Text className="text-sm font-bold text-brand-green-dark dark:text-brand-green-soft">
-                {initials(name)}
+                {getInitials(name)}
             </Text>
         </View>
     );
