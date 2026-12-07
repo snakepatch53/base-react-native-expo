@@ -48,6 +48,10 @@ pnpm start     # servidor + QR para Expo Go
 pnpm tunnel    # QR accesible desde cualquier red
 ```
 
+En web la app se muestra dentro de un marco de teléfono de 430×844 px con la
+navegación abajo, para que el resultado coincida con Expo Go. En un teléfono
+real ocupa toda la pantalla.
+
 ## Verificación
 
 ```bash

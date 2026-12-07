@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { ThemeToggle } from '@/components/theme-toggle';
 import { Icon } from '@/components/icon';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const features = ['Expo 58', 'Uniwind', 'SQLite', 'Expo Router'];
 
@@ -10,14 +10,12 @@ export default function HomeScreen() {
     return (
         <ScrollView
             className="flex-1 bg-surface dark:bg-surface-dark"
-            contentContainerClassName="grow justify-center px-6 py-12 web:pt-24"
+            contentContainerClassName="grow justify-center px-6 pt-12 pb-8"
         >
             <View className="mx-auto w-full max-w-3xl items-center gap-8">
-                {Platform.OS !== 'web' && (
-                    <View className="w-full flex-row justify-end">
-                        <ThemeToggle />
-                    </View>
-                )}
+                <View className="sticky top-0 w-full flex-row justify-end">
+                    <ThemeToggle />
+                </View>
                 <View className="rounded-4xl border border-black/5 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-brand-green">
                     <Image
                         source={require('@/assets/images/ist-logo.png')}

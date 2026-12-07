@@ -130,7 +130,7 @@ export default function NotesScreen() {
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
                 <ScrollView
-                    contentContainerClassName="mx-auto w-full max-w-3xl gap-4 px-4 pt-6 pb-28 web:pt-24"
+                    contentContainerClassName="mx-auto w-full max-w-3xl gap-4 px-4 pt-6 pb-8"
                     keyboardShouldPersistTaps="handled"
                 >
                     <View className="flex-row items-start justify-between gap-4">
@@ -142,7 +142,7 @@ export default function NotesScreen() {
                                 Ejemplo de CRUD con SQLite local.
                             </Text>
                         </View>
-                        {Platform.OS !== 'web' && <ThemeToggle />}
+                        <ThemeToggle />
                     </View>
 
                     <View className="gap-3 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/10 dark:bg-card-dark">

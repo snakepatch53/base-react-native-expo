@@ -1,6 +1,17 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
+/* La vista web imita un móvil: sin barras de scroll del navegador. */
+html,
+body,
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
 @theme {
     --color-brand-green: #009a22;
     --color-brand-green-dark: #007a1b;

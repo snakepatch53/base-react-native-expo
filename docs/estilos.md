@@ -130,6 +130,22 @@ import { Icon } from '@/components/icon';
 - Si un icono puntual no existe en Ionicons, se puede agregar otro set de
   `@react-native-vector-icons` sin cambiar el wrapper.
 
+## Vista web
+
+En el navegador la app se muestra dentro de un **marco de teléfono de 430×844 px**
+centrado, con la barra de navegación **abajo**, para que se vea igual que en el
+celular. En un teléfono real ocupa todo el ancho. El marco se define con clases
+`web:sm:` en `src/app/_layout.tsx`; en pantallas menores a 640 px no se dibuja.
+
+Las barras de scroll del navegador están ocultas en `src/global.css` para
+mantener la ilusión de móvil.
+
+La barra de tabs también es única: es el `Tabs` de Expo Router (JavaScript) en
+`src/app/_layout.tsx`, así que los cambios aplican a web, iOS y Android.
+
+Si una pantalla se ve mal solo en web, revisa que no dependa del ancho del
+viewport: diseña primero para móvil y ajusta con `web:` cuando haga falta.
+
 ## Reglas del proyecto
 
 1. **No usar `StyleSheet.create`.** Si necesitas estilos, son clases.

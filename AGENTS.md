@@ -46,6 +46,9 @@ Docs: https://docs.expo.dev/eas/index.md
 - Icons use `@/components/icon` (`Icon`), backed by
   `@react-native-vector-icons/ionicons` (typed Ionicons names). Do not add
   `@expo/vector-icons`; it is deprecated.
+- Web renders inside a 430×844 phone frame on desktop (full width on phones),
+  with bottom tabs. Design mobile-first; use `web:` for browser-only
+  adjustments. Browser scrollbars are hidden in `src/global.css`.
 - Docs: `docs/estilos.md` and https://docs.uniwind.dev/llms.txt
 
 ## Rules

@@ -1,4 +1,5 @@
 import { Ionicons, type IoniconsIconName } from '@react-native-vector-icons/ionicons';
+import type { ColorValue } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
 type IconProps = {
@@ -6,7 +7,7 @@ type IconProps = {
     size?: number;
     /** Clases de color, por ejemplo `text-brand-navy dark:text-white`. */
     className?: string;
-    color?: string;
+    color?: ColorValue;
 };
 
 export function Icon({
