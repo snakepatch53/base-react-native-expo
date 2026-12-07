@@ -6,12 +6,11 @@ import {
     TabTriggerSlotProps,
     TabListProps,
 } from 'expo-router/ui';
-import { SymbolView } from 'expo-symbols';
 import type { ComponentRef, Ref } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { useResolveClassNames } from 'uniwind';
 
 import { ExternalLink } from './external-link';
+import { Icon } from './icon';
 import { ThemeToggle } from './theme-toggle';
 
 export default function AppTabs() {
@@ -61,10 +60,6 @@ export function TabButton({ children, isFocused, ref, ...props }: TabTriggerSlot
 }
 
 export function CustomTabList(props: TabListProps) {
-    const icon = useResolveClassNames('text-ink-muted dark:text-ink-muted-dark') as {
-        color?: string;
-    };
-
     return (
         <View {...props} className="absolute inset-x-0 top-0 p-4">
             <View className="mx-auto w-full max-w-3xl flex-row items-center gap-2 rounded-full border border-black/5 bg-white/90 px-4 py-2 sm:px-6 dark:border-white/10 dark:bg-card-dark/90">
@@ -79,10 +74,10 @@ export function CustomTabList(props: TabListProps) {
                         <Text className="text-sm text-ink-muted dark:text-ink-muted-dark">
                             Docs
                         </Text>
-                        <SymbolView
-                            tintColor={icon.color}
-                            name={{ ios: 'arrow.up.right.square', web: 'link' }}
-                            size={12}
+                        <Icon
+                            name="open-outline"
+                            size={14}
+                            className="text-ink-muted dark:text-ink-muted-dark"
                         />
                     </Pressable>
                 </ExternalLink>

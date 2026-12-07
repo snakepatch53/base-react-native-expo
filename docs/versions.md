@@ -26,6 +26,7 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | expo-sqlite      | `58.0.18`                              |
 | Uniwind          | `1.14.0`                               |
 | Tailwind CSS     | `4.3.5`                                |
+| Ionicons         | `@react-native-vector-icons` `14.0.0`  |
 | New Architecture | activada (obligatoria en SDK 58)       |
 | React Compiler   | activado (`experiments.reactCompiler`) |
 

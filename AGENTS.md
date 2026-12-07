@@ -43,6 +43,9 @@ Docs: https://docs.expo.dev/eas/index.md
   `brand-navy`, `surface`, `card`, `ink`, etc.
 - Use `dark:` variants for dark mode; do not branch on color scheme for styles.
 - Wrap third-party components with `withUniwind` when they need `className`.
+- Icons use `@/components/icon` (`Icon`), backed by
+  `@react-native-vector-icons/ionicons` (typed Ionicons names). Do not add
+  `@expo/vector-icons`; it is deprecated.
 - Docs: `docs/estilos.md` and https://docs.uniwind.dev/llms.txt
 
 ## Rules

@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 
+import { Icon } from '@/components/icon';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { createNote, deleteNote, listNotes, toggleNote, updateNote, type Note } from '@/db/notes';
 
@@ -190,9 +191,12 @@ export default function NotesScreen() {
                                         : 'rounded-xl bg-brand-green-dark/40 px-5 py-3'
                                 }
                             >
-                                <Text className="text-sm font-semibold text-white">
-                                    {editingId === null ? 'Agregar' : 'Guardar'}
-                                </Text>
+                                <View className="flex-row items-center gap-1">
+                                    <Icon name="add" size={16} color="#ffffff" />
+                                    <Text className="text-sm font-semibold text-white">
+                                        {editingId === null ? 'Agregar' : 'Guardar'}
+                                    </Text>
+                                </View>
                             </Pressable>
                         </View>
 
@@ -217,29 +221,44 @@ export default function NotesScreen() {
                                     onPress={() => handleToggle(note)}
                                     accessibilityRole="checkbox"
                                     accessibilityState={{ checked: note.done }}
-                                    className="gap-1 active:opacity-70"
+                                    className="active:opacity-70"
                                 >
-                                    <Text
-                                        className={
-                                            note.done
-                                                ? 'text-base text-ink-muted line-through dark:text-ink-muted-dark'
-                                                : 'text-base font-medium text-ink dark:text-ink-dark'
-                                        }
-                                    >
-                                        {note.done ? '✓' : '○'} {note.title}
-                                    </Text>
-
-                                    {note.body ? (
-                                        <Text
+                                    <View className="flex-row items-start gap-2">
+                                        <Icon
+                                            name={
+                                                note.done ? 'checkmark-circle' : 'ellipse-outline'
+                                            }
+                                            size={20}
                                             className={
                                                 note.done
-                                                    ? 'text-sm text-ink-muted line-through dark:text-ink-muted-dark'
-                                                    : 'text-sm text-ink-muted dark:text-ink-muted-dark'
+                                                    ? 'text-brand-green-dark dark:text-brand-green-soft'
+                                                    : 'text-ink-muted dark:text-ink-muted-dark'
                                             }
-                                        >
-                                            {note.body}
-                                        </Text>
-                                    ) : null}
+                                        />
+                                        <View className="flex-1 gap-1">
+                                            <Text
+                                                className={
+                                                    note.done
+                                                        ? 'text-base text-ink-muted line-through dark:text-ink-muted-dark'
+                                                        : 'text-base font-medium text-ink dark:text-ink-dark'
+                                                }
+                                            >
+                                                {note.title}
+                                            </Text>
+
+                                            {note.body ? (
+                                                <Text
+                                                    className={
+                                                        note.done
+                                                            ? 'text-sm text-ink-muted line-through dark:text-ink-muted-dark'
+                                                            : 'text-sm text-ink-muted dark:text-ink-muted-dark'
+                                                    }
+                                                >
+                                                    {note.body}
+                                                </Text>
+                                            ) : null}
+                                        </View>
+                                    </View>
                                 </Pressable>
 
                                 <View className="flex-row justify-end gap-4">
@@ -247,8 +266,13 @@ export default function NotesScreen() {
                                         onPress={() => handleEdit(note)}
                                         accessibilityRole="button"
                                         accessibilityLabel={`Editar ${note.title}`}
-                                        className="active:opacity-70"
+                                        className="flex-row items-center gap-1 active:opacity-70"
                                     >
+                                        <Icon
+                                            name="create-outline"
+                                            size={16}
+                                            className="text-brand-navy dark:text-brand-green-soft"
+                                        />
                                         <Text className="text-sm font-medium text-brand-navy dark:text-brand-green-soft">
                                             Editar
                                         </Text>
@@ -258,8 +282,13 @@ export default function NotesScreen() {
                                         onPress={() => handleDelete(note)}
                                         accessibilityRole="button"
                                         accessibilityLabel={`Eliminar ${note.title}`}
-                                        className="active:opacity-70"
+                                        className="flex-row items-center gap-1 active:opacity-70"
                                     >
+                                        <Icon
+                                            name="trash-outline"
+                                            size={16}
+                                            className="text-red-600 dark:text-red-400"
+                                        />
                                         <Text className="text-sm font-medium text-red-600 dark:text-red-400">
                                             Eliminar
                                         </Text>

@@ -1,5 +1,7 @@
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 import { Uniwind, useUniwind } from 'uniwind';
+
+import { Icon } from './icon';
 
 const order = ['light', 'dark', 'system'] as const;
 
@@ -10,9 +12,9 @@ const labels = {
 } as const;
 
 const icons = {
-    light: '☀️',
-    dark: '🌙',
-    system: '🖥️',
+    light: 'sunny',
+    dark: 'moon',
+    system: 'desktop',
 } as const;
 
 export function ThemeToggle() {
@@ -27,7 +29,7 @@ export function ThemeToggle() {
             accessibilityLabel={`Tema ${labels[current]}. Cambiar a ${labels[next]}`}
             className="h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-white/80 active:opacity-70 dark:border-white/10 dark:bg-white/10"
         >
-            <Text className="text-base">{icons[current]}</Text>
+            <Icon name={icons[current]} size={18} />
         </Pressable>
     );
 }

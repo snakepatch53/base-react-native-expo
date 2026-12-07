@@ -102,6 +102,34 @@ Puedes ajustar por plataforma sin `Platform.select`:
 
 Disponibles: `web:`, `ios:`, `android:`, `native:` y `tv:`.
 
+## Iconos
+
+Usamos **Ionicons** a través del paquete que Expo recomienda hoy:
+
+```bash
+pnpm add @react-native-vector-icons/ionicons
+```
+
+No uses `@expo/vector-icons`: Expo lo va a deprecar. El paquete nuevo se usa
+igual, con los mismos nombres.
+
+El proyecto tiene un wrapper que resuelve el color desde Uniwind:
+
+```tsx
+import { Icon } from '@/components/icon';
+
+<Icon name="camera" size={20} className="text-brand-navy dark:text-white" />;
+```
+
+- Los nombres están tipados (`IoniconsIconName`), así que TypeScript avisa si
+  escribes uno que no existe.
+- Catálogo: <https://icons.expo.fyi/Index> → **Ionicons** (1.357 iconos).
+- Tamaños recomendados: 16 (texto pequeño), 20 (general), 24 (destacado).
+- La fuente se precarga en `src/app/_layout.tsx` para que los iconos no
+  aparezcan vacíos al iniciar.
+- Si un icono puntual no existe en Ionicons, se puede agregar otro set de
+  `@react-native-vector-icons` sin cambiar el wrapper.
+
 ## Reglas del proyecto
 
 1. **No usar `StyleSheet.create`.** Si necesitas estilos, son clases.

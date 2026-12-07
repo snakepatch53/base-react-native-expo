@@ -91,6 +91,7 @@ prop `className`. No hay `StyleSheet.create` en el proyecto.
 - Tokens de la institución en `src/global.css` (`@theme`).
 - Modo claro/oscuro con `dark:`.
 - Componentes de terceros con `withUniwind` (por ejemplo `SafeAreaView`).
+- Iconos con `<Icon name="..." />` (Ionicons tipados).
 
 Convenciones completas: [`docs/estilos.md`](docs/estilos.md).
 

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Icon } from '@/components/icon';
 
 const features = ['Expo 58', 'Uniwind', 'SQLite', 'Expo Router'];
 
@@ -69,7 +70,7 @@ export default function HomeScreen() {
                     className="flex-row items-center gap-2 rounded-full bg-brand-green-dark px-8 py-4 active:bg-brand-green"
                 >
                     <Text className="text-base font-semibold text-white">Abrir notas</Text>
-                    <Text className="text-base text-white">→</Text>
+                    <Icon name="arrow-forward" size={18} color="#ffffff" />
                 </Pressable>
 
                 <Text className="max-w-lg text-center text-xs leading-5 text-ink-muted dark:text-ink-muted-dark">
