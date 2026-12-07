@@ -129,10 +129,7 @@ export default function NotesScreen() {
                 className="flex-1"
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-                <ScrollView
-                    contentContainerClassName="mx-auto w-full max-w-3xl gap-4 px-4 pt-6 pb-8"
-                    keyboardShouldPersistTaps="handled"
-                >
+                <View className="mx-auto w-full max-w-3xl px-4 py-6">
                     <View className="flex-row items-start justify-between gap-4">
                         <View className="flex-1 gap-1">
                             <Text className="text-3xl font-bold text-brand-navy dark:text-white">
@@ -144,7 +141,13 @@ export default function NotesScreen() {
                         </View>
                         <ThemeToggle />
                     </View>
+                </View>
 
+                <ScrollView
+                    className="flex-1"
+                    contentContainerClassName="mx-auto w-full max-w-3xl gap-4 px-4 pt-4 pb-8"
+                    keyboardShouldPersistTaps="handled"
+                >
                     <View className="gap-3 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/10 dark:bg-card-dark">
                         <TextInput
                             value={title}
@@ -164,7 +167,7 @@ export default function NotesScreen() {
                             placeholderTextColorClassName="accent-ink-muted dark:accent-ink-muted-dark"
                             multiline
                             textAlignVertical="top"
-                            className="min-h-24 rounded-xl border border-black/10 bg-surface px-4 py-3 text-base text-ink dark:border-white/10 dark:bg-white/5 dark:text-ink-dark"
+                            className="field-sizing-content min-h-24 resize-none rounded-xl border border-black/10 bg-surface px-4 py-3 text-base text-ink dark:border-white/10 dark:bg-white/5 dark:text-ink-dark"
                             accessibilityLabel="Descripción de la nota"
                         />
 
