@@ -55,13 +55,16 @@ Si no tienes ninguno de los dos, instala Node desde
 El proyecto se instala **solo con pnpm**. `npm install` y `yarn` están
 bloqueados a propósito.
 
-Node 24 incluye Corepack, que lee la versión de pnpm fijada en `package.json`:
+**No instales Corepack:** ya viene incluido en Node 24. Solo hay que habilitarlo
+para que cree el comando `pnpm`:
 
 ```bash
 corepack enable
 ```
 
-Si `corepack` no existe o falla:
+La primera vez que uses `pnpm`, descargará la versión fijada en `package.json`
+(12.18.0) y la guardará en caché. Si `corepack` no existe o falla (por ejemplo,
+por permisos en Windows):
 
 ```bash
 npm install -g pnpm@12.18.0
@@ -88,6 +91,9 @@ pnpm install --frozen-lockfile
 `package.json`, la instalación **falla** en vez de instalar versiones distintas.
 Ese error significa que tu copia está desactualizada, no que el proyecto esté
 roto.
+
+> Opcional: si quieres el mismo editor que el docente (tema, extensiones y fuente
+> Cascadia Code), sigue [`docs/vscode-perfil.md`](vscode-perfil.md).
 
 ---
 
@@ -158,8 +164,10 @@ El proyecto incluye pantallas de ejemplo. Para dejar solo el esqueleto:
 pnpm reset-project
 ```
 
-El script mueve `src/` y `scripts/` a `example/` (ignorado por git) y crea un
-`src/app` limpio. Puedes borrar `example/` cuando ya no lo necesites.
+El script mueve `src/` a `example/` (ignorado por git), conserva el guard de pnpm
+y crea un `src/app` limpio. También elimina el propio comando `reset-project`
+para que no se pueda ejecutar dos veces. Puedes borrar `example/` cuando ya no
+lo necesites.
 
 Después, personaliza tu app en `app.json`:
 
@@ -237,3 +245,15 @@ pnpm start --port 8082
 
 La app de la tienda ya no soporta el SDK del proyecto. No cambies dependencias:
 avisa al docente. Mientras tanto usa `pnpm web`.
+
+---
+
+## 9. Editor recomendado (opcional)
+
+El curso tiene un perfil de VS Code con tema, iconos y extensiones. Incluye la
+fuente Cascadia Code (hay que instalarla aparte) y **Easy CodeSnap** para hacer
+capturas de código presentables en las tareas.
+
+Instrucciones completas, incluidas la instalación de la fuente desde el
+repositorio oficial de Microsoft y el uso de Easy CodeSnap:
+[`docs/vscode-perfil.md`](vscode-perfil.md).

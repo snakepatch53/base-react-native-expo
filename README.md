@@ -12,13 +12,16 @@ y TypeScript.
 
 La matriz completa y las reglas de actualización están en
 [`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
-está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md).
+está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). El perfil de
+VS Code y la instalación de la fuente Cascadia Code están en
+[`docs/vscode-perfil.md`](docs/vscode-perfil.md).
 
 ## Requisitos
 
 - Node.js 24 (ver `.nvmrc`)
 - pnpm 12 (vía Corepack)
 - Un navegador, y opcionalmente Expo Go en el celular
+- Opcional: [perfil de VS Code del curso](https://vscode.dev/profile/github/4ac26b0fbbab6728144b30ae998205d5)
 
 No hace falta Xcode, Android Studio ni JDK: la app se ejecuta en la web o en
 Expo Go.
