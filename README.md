@@ -103,6 +103,7 @@ prop `className`. No hay `StyleSheet.create` en el proyecto.
 - Modo claro/oscuro con `dark:`.
 - Componentes de terceros con `withUniwind` (por ejemplo `SafeAreaView`).
 - Iconos con `<Icon name="..." />` (Ionicons tipados).
+- Imports y clases Tailwind se ordenan automáticamente con Prettier.
 
 Convenciones completas: [`docs/estilos.md`](docs/estilos.md).
 

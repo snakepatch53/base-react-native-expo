@@ -94,9 +94,16 @@ alumnos no lo usen como patrón de producción.
 - [`docs/sqlite.md`](sqlite.md): tablas, migraciones y hooks de datos.
 - [`docs/estilos.md`](estilos.md): Tailwind/Uniwind e iconos.
 
-## Skill para agentes
+## Skills para agentes
 
-La arquitectura está resumida para asistentes de código en
-`.opencode/skills/project-architecture/SKILL.md` (ID `project-architecture`).
-OpenCode la muestra automáticamente cuando la tarea toca rutas, features,
-estado o persistencia.
+La arquitectura está resumida para asistentes de código en `.opencode/skills`:
+
+| Skill                  | Para qué                                            |
+| ---------------------- | --------------------------------------------------- |
+| `project-architecture` | estructura general y reglas                         |
+| `add-feature`          | crear una feature, pantalla o CRUD de punta a punta |
+| `sqlite-migration`     | cambiar tablas, migraciones o seed                  |
+| `auth-session`         | login, sesión y rutas protegidas                    |
+
+OpenCode las muestra automáticamente cuando la tarea coincide con su
+descripción.

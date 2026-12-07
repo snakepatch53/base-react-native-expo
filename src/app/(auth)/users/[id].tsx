@@ -2,8 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
-import { Screen } from '@/components/layout/screen';
 import { ThemeToggle } from '@/components/common/theme-toggle';
+import { Screen } from '@/components/layout/screen';
 import { Avatar } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';

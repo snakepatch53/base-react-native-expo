@@ -146,6 +146,19 @@ La barra de tabs también es única: es el `Tabs` de Expo Router (JavaScript) en
 Si una pantalla se ve mal solo en web, revisa que no dependa del ancho del
 viewport: diseña primero para móvil y ajusta con `web:` cuando haga falta.
 
+## Formato e imports
+
+Prettier se encarga de dos cosas además del formato:
+
+- **Imports**: `prettier-plugin-organize-imports` los ordena, combina y elimina
+  los que no se usan.
+- **Clases**: `prettier-plugin-tailwindcss` ordena las clases Tailwind.
+
+El orden de los plugins en `.prettierrc` importa: **Tailwind debe ir último**.
+
+No actives `source.organizeImports` de VS Code: duplicaría el trabajo y podría
+pelearse con Prettier. Con `editor.formatOnSave` y Prettier es suficiente.
+
 ## Reglas del proyecto
 
 1. **No usar `StyleSheet.create`.** Si necesitas estilos, son clases.

@@ -1,8 +1,8 @@
 import { Link } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, Text } from 'react-native';
 
-import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { ThemeToggle } from '@/components/common/theme-toggle';
+import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { EmptyState } from '@/components/ui/empty-state';
 import { UserCard } from '@/features/users/components/user-card';
 import { useUsers } from '@/features/users/hooks/use-users';

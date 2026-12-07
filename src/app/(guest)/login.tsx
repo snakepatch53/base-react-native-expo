@@ -1,8 +1,7 @@
-import { Image, ScrollView, Text, View } from 'react-native';
-
-import { Screen } from '@/components/layout/screen';
 import { ThemeToggle } from '@/components/common/theme-toggle';
+import { Screen } from '@/components/layout/screen';
 import { LoginForm } from '@/features/auth/components/login-form';
+import { Image, ScrollView, Text, View } from 'react-native';
 
 export default function LoginScreen() {
     return (
@@ -33,7 +32,7 @@ export default function LoginScreen() {
                             Iniciar sesión
                         </Text>
                         <Text className="text-center text-sm text-ink-muted dark:text-ink-muted-dark">
-                            Accede con tu cuenta institucional.
+                            Accede con tu cuenta demo.
                         </Text>
                     </View>
 

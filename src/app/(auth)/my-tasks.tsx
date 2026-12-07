@@ -1,7 +1,7 @@
 import { ActivityIndicator, ScrollView, Text } from 'react-native';
 
-import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { ThemeToggle } from '@/components/common/theme-toggle';
+import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TaskForm } from '@/features/tasks/components/task-form';
 import { TaskItem } from '@/features/tasks/components/task-item';

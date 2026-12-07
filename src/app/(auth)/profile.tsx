@@ -1,7 +1,7 @@
 import { ScrollView, Text, View } from 'react-native';
 
-import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { ThemeToggle } from '@/components/common/theme-toggle';
+import { Screen, ScreenHeader } from '@/components/layout/screen';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
