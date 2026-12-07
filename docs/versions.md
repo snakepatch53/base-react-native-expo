@@ -23,6 +23,7 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | React Native     | `0.88.1`                               |
 | React            | `19.3.0`                               |
 | Expo Router      | `58.0.34`                              |
+| expo-sqlite      | `58.0.18`                              |
 | New Architecture | activada (obligatoria en SDK 58)       |
 | React Compiler   | activado (`experiments.reactCompiler`) |
 

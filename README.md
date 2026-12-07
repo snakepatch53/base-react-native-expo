@@ -14,7 +14,8 @@ La matriz completa y las reglas de actualización están en
 [`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
 está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). El perfil de
 VS Code y la instalación de la fuente Cascadia Code están en
-[`docs/vscode-perfil.md`](docs/vscode-perfil.md).
+[`docs/vscode-perfil.md`](docs/vscode-perfil.md). El patrón de persistencia
+local está en [`docs/sqlite.md`](docs/sqlite.md).
 
 ## Requisitos
 
@@ -62,24 +63,29 @@ debería integrarse.
 ```
 src/app/          rutas de Expo Router (cada archivo es una pantalla)
 src/components/   componentes reutilizables
+src/db/           base de datos SQLite: migraciones y consultas
 src/hooks/        hooks compartidos
 src/constants/    tema y constantes
 assets/           imágenes, iconos y splash
 docs/             documentación del proyecto
-scripts/          utilidades (reset-project, guardia de pnpm)
+scripts/          guardia de pnpm
 ```
 
 `ios/` y `android/` no existen en el repositorio: se generan con Continuous
 Native Generation. No los crees ni los edites a mano.
 
-## Crear un proyecto nuevo a partir de esta base
+## Persistencia local
 
-```bash
-pnpm reset-project
-```
+La app incluye un ejemplo funcional de CRUD con `expo-sqlite` en la pestaña
+**Notas**:
 
-Mueve el código de ejemplo a `example/` y deja `src/app` limpio. Luego cambia
-`name`, `slug` y `scheme` en `app.json`.
+- `src/db/migrations.ts`: esquema y migraciones con `PRAGMA user_version`.
+- `src/db/notes.ts`: consultas tipadas (`listNotes`, `createNote`, `updateNote`,
+  `toggleNote`, `deleteNote`).
+- `metro.config.js`: configuración necesaria para que SQLite funcione en web
+  (wasm y `SharedArrayBuffer`).
+
+Guía completa: [`docs/sqlite.md`](docs/sqlite.md).
 
 ## Reglas
 

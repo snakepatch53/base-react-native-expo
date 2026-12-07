@@ -50,8 +50,8 @@ export default function HomeScreen() {
                     />
                     <HintRow title="Dev tools" hint={getDevMenuHint()} />
                     <HintRow
-                        title="Fresh start"
-                        hint={<ThemedText type="code">npm run reset-project</ThemedText>}
+                        title="Persistencia"
+                        hint={<ThemedText type="code">SQLite + CRUD</ThemedText>}
                     />
                 </ThemedView>
 

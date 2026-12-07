@@ -156,20 +156,25 @@ pnpm typecheck && pnpm lint && pnpm format:check
 
 ---
 
-## 6. Empezar un proyecto nuevo desde esta base
+## 6. Persistencia local (SQLite)
 
-El proyecto incluye pantallas de ejemplo. Para dejar solo el esqueleto:
+La app incluye un CRUD de notas en la pestaña **Notas**. Es el patrón que deben
+seguir para guardar datos en el dispositivo, sin backend:
 
-```bash
-pnpm reset-project
-```
+- `src/db/migrations.ts`: esquema y migraciones.
+- `src/db/notes.ts`: consultas tipadas.
+- `src/app/notes.tsx`: pantalla de ejemplo.
 
-El script mueve `src/` a `example/` (ignorado por git), conserva el guard de pnpm
-y crea un `src/app` limpio. También elimina el propio comando `reset-project`
-para que no se pueda ejecutar dos veces. Puedes borrar `example/` cuando ya no
-lo necesites.
+Funciona en Expo Go y en web. La guía completa, incluida la forma de agregar una
+tabla nueva, está en [`docs/sqlite.md`](sqlite.md).
 
-Después, personaliza tu app en `app.json`:
+Para datos simples (tema, preferencias, sesión) usa `expo-sqlite/kv-store`. Si la
+app necesita compartir datos entre dispositivos, la API REST se desarrolla
+aparte.
+
+### Identidad de tu app
+
+Cambia `name`, `slug` y `scheme` en `app.json`:
 
 ```json
 {
