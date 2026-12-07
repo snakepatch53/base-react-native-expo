@@ -1,0 +1,239 @@
+# Guía para estudiantes
+
+Esta guía asume que acabas de clonar el repositorio y que **nunca** has
+instalado nada de este stack. Sigue los pasos en orden y no te saltes ninguno.
+
+Tiempo estimado la primera vez: 10-15 minutos (la mayoría es la descarga).
+
+---
+
+## 1. Instalar Node.js 24
+
+La versión exacta está en `.nvmrc`: **24.15.0**. Cualquier versión de Node 24
+sirve, pero 22 y 26 **no**.
+
+### Windows
+
+Opción recomendada: [fnm](https://github.com/Schniz/fnm) o
+[nvm-windows](https://github.com/coreybutler/nvm-windows).
+
+```powershell
+# con fnm
+fnm install 24.15.0
+fnm use 24.15.0
+
+# con nvm-windows
+nvm install 24.15.0
+nvm use 24.15.0
+```
+
+Verifica:
+
+```powershell
+node -v
+# debe empezar por v24.
+```
+
+### Linux
+
+```bash
+# con nvm
+nvm install 24.15.0
+nvm use 24.15.0
+
+# o con fnm
+fnm install 24.15.0 && fnm use 24.15.0
+```
+
+Si no tienes ninguno de los dos, instala Node desde
+<https://nodejs.org/en/download> eligiendo la versión **24 LTS**.
+
+---
+
+## 2. Activar pnpm
+
+El proyecto se instala **solo con pnpm**. `npm install` y `yarn` están
+bloqueados a propósito.
+
+Node 24 incluye Corepack, que lee la versión de pnpm fijada en `package.json`:
+
+```bash
+corepack enable
+```
+
+Si `corepack` no existe o falla:
+
+```bash
+npm install -g pnpm@12.18.0
+```
+
+Verifica:
+
+```bash
+pnpm -v
+# 12.18.0
+```
+
+---
+
+## 3. Instalar dependencias
+
+Desde la raíz del proyecto:
+
+```bash
+pnpm install --frozen-lockfile
+```
+
+`--frozen-lockfile` es importante: si el lockfile no coincide con
+`package.json`, la instalación **falla** en vez de instalar versiones distintas.
+Ese error significa que tu copia está desactualizada, no que el proyecto esté
+roto.
+
+---
+
+## 4. Ejecutar la app
+
+### En el navegador (camino garantizado)
+
+```bash
+pnpm web
+```
+
+Abre <http://localhost:8081>.
+
+### En el celular con Expo Go
+
+1. Instala **Expo Go** desde Play Store o App Store.
+2. Conéctate a la **misma red Wi-Fi** que tu computador.
+3. Ejecuta:
+
+    ```bash
+    pnpm start
+    ```
+
+4. Escanea el código QR:
+    - Android: desde la app Expo Go.
+    - iOS: con la cámara del teléfono.
+
+Si el QR no conecta (red del campus, firewall, red invitada), usa el túnel:
+
+```bash
+pnpm tunnel
+```
+
+El túnel funciona desde cualquier red, pero es más lento.
+
+> **Importante:** Expo Go solo abre la versión más reciente del SDK. Si algún
+> día deja de abrir el proyecto, revisa `docs/versions.md` y avisa al docente
+> antes de tocar dependencias. Mientras tanto, la web sigue funcionando.
+
+---
+
+## 5. Comandos del día a día
+
+| Comando          | Para qué                                       |
+| ---------------- | ---------------------------------------------- |
+| `pnpm start`     | Servidor de desarrollo + QR                    |
+| `pnpm web`       | Abrir en el navegador                          |
+| `pnpm tunnel`    | Servidor accesible desde cualquier red         |
+| `pnpm typecheck` | Verificar tipos de TypeScript                  |
+| `pnpm lint`      | Revisar el código con ESLint                   |
+| `pnpm lint:fix`  | Corregir automáticamente lo que se pueda       |
+| `pnpm format`    | Formatear todo con Prettier                    |
+| `pnpm doctor`    | Diagnosticar problemas de dependencias/entorno |
+
+Antes de entregar una práctica:
+
+```bash
+pnpm typecheck && pnpm lint && pnpm format:check
+```
+
+---
+
+## 6. Empezar un proyecto nuevo desde esta base
+
+El proyecto incluye pantallas de ejemplo. Para dejar solo el esqueleto:
+
+```bash
+pnpm reset-project
+```
+
+El script mueve `src/` y `scripts/` a `example/` (ignorado por git) y crea un
+`src/app` limpio. Puedes borrar `example/` cuando ya no lo necesites.
+
+Después, personaliza tu app en `app.json`:
+
+```json
+{
+    "expo": {
+        "name": "Mi App",
+        "slug": "mi-app-nombre-apellido",
+        "scheme": "miapp"
+    }
+}
+```
+
+El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
+
+---
+
+## 7. Reglas del proyecto
+
+1. **Solo pnpm.** No generes `package-lock.json` ni `yarn.lock`.
+2. **No actualices dependencias por tu cuenta.** Ni `npm update`, ni
+   `expo install --fix`, ni editar versiones a mano. Si necesitas una librería,
+   primero consulta al docente.
+3. **Solo librerías compatibles con Expo Go.** Todo el SDK de Expo funciona.
+   Librerías de terceros con código nativo (por ejemplo, mapas o pagos) no
+   abrirán en Expo Go.
+4. **No subas `.env`.** Usa `.env.example` como plantilla.
+5. Antes de hacer commit: `pnpm typecheck && pnpm lint`.
+
+---
+
+## 8. Problemas frecuentes
+
+### "Este proyecto usa pnpm, no npm ni yarn"
+
+Estás usando el gestor equivocado. Ejecuta `corepack enable` y vuelve a intentar
+con `pnpm install --frozen-lockfile`.
+
+### "Unsupported engine" o "engine-strict"
+
+Tu Node no es la versión 24. Cambia con `nvm use 24.15.0` o `fnm use 24.15.0`.
+
+### `ERR_PNPM_OUTDATED_LOCKFILE`
+
+Tu copia local está desactualizada respecto al repositorio:
+
+```bash
+git pull
+pnpm install --frozen-lockfile
+```
+
+### La app no carga cambios o da errores raros
+
+Limpia la caché de Metro:
+
+```bash
+pnpm start -c
+```
+
+### "Port 8081 is already in use"
+
+Ya hay otro servidor corriendo. Cierra la otra terminal o:
+
+```bash
+pnpm start --port 8082
+```
+
+### El QR no conecta en el celular
+
+1. Verifica que estén en la misma red.
+2. Permite Node en el firewall de Windows.
+3. Usa `pnpm tunnel`.
+
+### Expo Go muestra "project is incompatible"
+
+La app de la tienda ya no soporta el SDK del proyecto. No cambies dependencias:
+avisa al docente. Mientras tanto usa `pnpm web`.

@@ -1,0 +1,8 @@
+node_modules
+.expo
+dist
+web-build
+example
+assets
+pnpm-lock.yaml
+expo-env.d.ts

@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# un solo gestor de paquetes: pnpm (pnpm-lock.yaml)
+package-lock.json
+yarn.lock
+
 # Expo
 .expo/
 dist/
@@ -31,7 +35,9 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo

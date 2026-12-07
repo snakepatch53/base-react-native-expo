@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# Base React Native + Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Proyecto base para el curso. Todos los estudiantes clonan este repositorio y
+trabajan con exactamente las mismas versiones de Node, pnpm, Expo, React Native
+y TypeScript.
 
-## Get started
+- **Expo SDK:** 58.1.1
+- **React Native:** 0.88.1
+- **React:** 19.3.0
+- **Node:** 24.15.0
+- **pnpm:** 12.18.0
 
-1. Install dependencies
+La matriz completa y las reglas de actualización están en
+[`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
+está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md).
 
-   ```bash
-   npm install
-   ```
+## Requisitos
 
-2. Start the app
+- Node.js 24 (ver `.nvmrc`)
+- pnpm 12 (vía Corepack)
+- Un navegador, y opcionalmente Expo Go en el celular
 
-   ```bash
-   npx expo start
-   ```
+No hace falta Xcode, Android Studio ni JDK: la app se ejecuta en la web o en
+Expo Go.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Instalación
 
 ```bash
-npm run reset-project
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`npm install` está bloqueado a propósito: generaría un árbol de dependencias
+distinto al del resto de la clase.
 
-### Other setup steps
+## Ejecutar
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+pnpm web       # navegador, siempre funciona
+pnpm start     # servidor + QR para Expo Go
+pnpm tunnel    # QR accesible desde cualquier red
+```
 
-## Learn more
+## Verificación
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+pnpm typecheck     # TypeScript
+pnpm lint          # ESLint
+pnpm format:check  # Prettier
+pnpm doctor        # expo-doctor
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Los cuatro comandos se ejecutan automáticamente en cada push y pull request
+mediante GitHub Actions (`.github/workflows/ci.yml`). Si fallan, el cambio no
+debería integrarse.
 
-## Join the community
+## Estructura
 
-Join our community of developers creating universal apps.
+```
+src/app/          rutas de Expo Router (cada archivo es una pantalla)
+src/components/   componentes reutilizables
+src/hooks/        hooks compartidos
+src/constants/    tema y constantes
+assets/           imágenes, iconos y splash
+docs/             documentación del proyecto
+scripts/          utilidades (reset-project, guardia de pnpm)
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+`ios/` y `android/` no existen en el repositorio: se generan con Continuous
+Native Generation. No los crees ni los edites a mano.
+
+## Crear un proyecto nuevo a partir de esta base
+
+```bash
+pnpm reset-project
+```
+
+Mueve el código de ejemplo a `example/` y deja `src/app` limpio. Luego cambia
+`name`, `slug` y `scheme` en `app.json`.
+
+## Reglas
+
+1. Solo `pnpm`. No se aceptan `package-lock.json` ni `yarn.lock`.
+2. No actualizar dependencias sin un PR que actualice también el lockfile y
+   `docs/versions.md`.
+3. Solo librerías compatibles con Expo Go. Si necesitas una librería nativa,
+   habla con el docente antes de instalarla.
+4. No subir `.env`: usa `.env.example` como plantilla.
+
+## Nota sobre Expo Go
+
+Expo Go solo abre proyectos del último SDK publicado y se actualiza solo. Hoy
+SDK 58 es el último, así que coincide. Cuando salga un SDK nuevo, el proyecto
+dejará de abrir en Expo Go hasta que se actualice; la web seguirá funcionando.
