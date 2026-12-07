@@ -24,9 +24,11 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | React            | `19.3.0`                               |
 | Expo Router      | `58.0.34`                              |
 | expo-sqlite      | `58.0.18`                              |
+| expo-crypto      | `58.0.9`                               |
 | Uniwind          | `1.14.0`                               |
 | Tailwind CSS     | `4.3.5`                                |
 | Ionicons         | `@react-native-vector-icons` `14.0.0`  |
+| Zustand          | `5.1.0`                                |
 | New Architecture | activada (obligatoria en SDK 58)       |
 | React Compiler   | activado (`experiments.reactCompiler`) |
 

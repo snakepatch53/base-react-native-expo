@@ -1,24 +1,102 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-/**
- * Nombre del archivo de base de datos. En iOS/Android vive dentro del
- * almacenamiento privado de la app; en web, en el navegador.
- */
+import { createSalt, hashPassword } from '@/lib/crypto';
+
 export const DATABASE_NAME = 'app.db';
 
-/**
- * Versión actual del esquema. Súbela cada vez que agregues una migración.
- */
-const DATABASE_VERSION = 1;
+const DATABASE_VERSION = 2;
+
+const usersSchema = `
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        salt TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS tasks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        title TEXT NOT NULL,
+        done INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+`;
+
+const demoUsers = [
+    {
+        name: 'Ana Torres',
+        email: 'ana@istsucua.edu.ec',
+        password: 'demo123',
+        tasks: [
+            { title: 'Revisar el sílabo de la unidad', done: true },
+            { title: 'Preparar la práctica de SQLite', done: false },
+            { title: 'Actualizar el repositorio del curso', done: false },
+        ],
+    },
+    {
+        name: 'Luis Cumbanama',
+        email: 'luis@istsucua.edu.ec',
+        password: 'demo123',
+        tasks: [
+            { title: 'Diseñar la pantalla de login', done: true },
+            { title: 'Documentar la API del proyecto', done: false },
+            { title: 'Revisar accesibilidad de la app', done: false },
+        ],
+    },
+    {
+        name: 'María Santi',
+        email: 'maria@istsucua.edu.ec',
+        password: 'demo123',
+        tasks: [
+            { title: 'Crear tareas de ejemplo', done: false },
+            { title: 'Probar la app en Expo Go', done: true },
+            { title: 'Preparar la exposición final', done: false },
+        ],
+    },
+];
+
+async function seedIfEmpty(db: SQLiteDatabase) {
+    const row = await db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM users');
+    if ((row?.count ?? 0) > 0) {
+        return;
+    }
+
+    for (const demo of demoUsers) {
+        const salt = createSalt();
+        const passwordHash = await hashPassword(demo.password, salt);
+
+        const result = await db.runAsync(
+            'INSERT INTO users (name, email, password_hash, salt) VALUES (?, ?, ?, ?)',
+            demo.name,
+            demo.email,
+            passwordHash,
+            salt,
+        );
+
+        for (const task of demo.tasks) {
+            await db.runAsync(
+                'INSERT INTO tasks (user_id, title, done) VALUES (?, ?, ?)',
+                result.lastInsertRowId,
+                task.title,
+                task.done ? 1 : 0,
+            );
+        }
+    }
+}
 
 /**
- * Crea o actualiza el esquema usando `PRAGMA user_version`.
+ * Crea el esquema y los datos de demostración.
  *
- * Para agregar una migración:
- * 1. Sube `DATABASE_VERSION`.
- * 2. Añade un bloque `if (currentVersion === N) { ... }`.
+ * Versión 1: usuarios y tareas.
+ * Versión 2: datos de ejemplo y eliminación de la tabla `notes` del demo
+ * anterior.
  */
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {
+    await db.execAsync('PRAGMA foreign_keys = ON');
+
     const result = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
     let currentVersion = result?.user_version ?? 0;
 
@@ -26,19 +104,21 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
         return;
     }
 
-    if (currentVersion === 0) {
+    if (currentVersion < 1) {
         await db.execAsync(`
             PRAGMA journal_mode = 'wal';
-
-            CREATE TABLE notes (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
-                body TEXT NOT NULL DEFAULT '',
-                done INTEGER NOT NULL DEFAULT 0,
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            );
+            ${usersSchema}
         `);
         currentVersion = 1;
+    }
+
+    if (currentVersion < 2) {
+        await db.execAsync(`
+            ${usersSchema}
+            DROP TABLE IF EXISTS notes;
+        `);
+        await seedIfEmpty(db);
+        currentVersion = 2;
     }
 
     await db.execAsync(`PRAGMA user_version = ${currentVersion}`);

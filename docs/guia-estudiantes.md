@@ -156,21 +156,33 @@ pnpm typecheck && pnpm lint && pnpm format:check
 
 ---
 
-## 6. Persistencia local (SQLite)
+## 6. Datos, sesión y persistencia
 
-La app incluye un CRUD de notas en la pestaña **Notas**. Es el patrón que deben
-seguir para guardar datos en el dispositivo, sin backend:
+La app base maneja **usuarios, login y tareas** con SQLite. Es el patrón que
+deben seguir para guardar datos en el dispositivo, sin backend:
 
-- `src/db/migrations.ts`: esquema y migraciones.
-- `src/db/notes.ts`: consultas tipadas.
-- `src/app/notes.tsx`: pantalla de ejemplo.
+- `src/db/migrations.ts`: esquema, migraciones y datos de ejemplo.
+- `src/features/users/db` y `src/features/tasks/db`: consultas tipadas.
+- `src/features/*/hooks`: carga, errores y mutaciones (`useUsers`, `useTasks`).
+- `src/stores/session.ts`: sesión global con Zustand + `kv-store`.
+- `src/app/(guest)/login.tsx` y `src/app/(auth)/`: rutas públicas y privadas.
 
-Funciona en Expo Go y en web. La guía completa, incluida la forma de agregar una
-tabla nueva, está en [`docs/sqlite.md`](sqlite.md).
+Cuentas de prueba (contraseña `demo123`):
+
+- `ana@istsucua.edu.ec`
+- `luis@istsucua.edu.ec`
+- `maria@istsucua.edu.ec`
+
+Funciona en Expo Go y en web. Guías completas:
+[`docs/sqlite.md`](sqlite.md), [`docs/arquitectura.md`](arquitectura.md) y
+[`docs/estado.md`](estado.md).
 
 Para datos simples (tema, preferencias, sesión) usa `expo-sqlite/kv-store`. Si la
 app necesita compartir datos entre dispositivos, la API REST se desarrolla
 aparte.
+
+> La autenticación es una **demo local**. En una app real se valida en un
+> backend y las rutas también se protegen del lado del servidor.
 
 ### Identidad de tu app
 

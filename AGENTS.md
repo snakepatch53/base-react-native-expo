@@ -51,6 +51,30 @@ Docs: https://docs.expo.dev/eas/index.md
   adjustments. Browser scrollbars are hidden in `src/global.css`.
 - Docs: `docs/estilos.md` and https://docs.uniwind.dev/llms.txt
 
+## Architecture
+
+- Routes live only in `src/app`. `(guest)` is public, `(auth)` requires a
+  session; access is enforced with `Stack.Protected`.
+- Domain code lives in `src/features/<domain>` (`components`, `hooks`, `db`).
+- Shared UI lives in `src/components/{ui,common,layout}`; utilities in
+  `src/lib`.
+- Do not duplicate `common`/`guest`/`auth` folders in every layer. Guest vs
+  auth is expressed by route groups.
+- Skill for agents: `project-architecture`
+  (`.opencode/skills/project-architecture/SKILL.md`).
+- Docs: `docs/arquitectura.md`
+
+## State
+
+- Local screen state: `useState`.
+- Shared UI state: Zustand stores in `src/stores` (session). Always subscribe
+  with selectors (`useStore((state) => state.x)`).
+- Persisted domain data: SQLite via the feature layer
+  (`src/features/*/db` + `src/features/*/hooks`).
+- Data access lives in feature hooks (`useUsers`, `useUser`, `useTasks`).
+  Screens should not import `expo-sqlite` or query the DB directly.
+- Docs: `docs/estado.md`
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.

@@ -1,63 +1,92 @@
 # Persistencia local con SQLite
 
-La app usa `expo-sqlite` para guardar datos en el dispositivo. Funciona en
-**Android, iOS, web y Expo Go**, sin backend ni configuración nativa.
-
-El ejemplo incluido es un CRUD de notas en la pestaña **Notas**.
+La app usa `expo-sqlite` para guardar usuarios y tareas en el dispositivo.
+Funciona en **Android, iOS, web y Expo Go**, sin backend ni configuración nativa.
 
 ## Archivos
 
-| Archivo                | Responsabilidad                                       |
-| ---------------------- | ----------------------------------------------------- |
-| `src/db/migrations.ts` | Nombre de la BD, esquema y migraciones                |
-| `src/db/notes.ts`      | Consultas tipadas del CRUD                            |
-| `src/app/notes.tsx`    | Interfaz de ejemplo                                   |
-| `metro.config.js`      | Soporte de SQLite en web (wasm + `SharedArrayBuffer`) |
-| `src/app/_layout.tsx`  | `SQLiteProvider` que abre la BD al iniciar            |
+| Archivo                          | Responsabilidad                                       |
+| -------------------------------- | ----------------------------------------------------- |
+| `src/db/migrations.ts`           | Esquema, versiones y datos de demostración            |
+| `src/features/users/db/users.ts` | Consultas de usuarios                                 |
+| `src/features/tasks/db/tasks.ts` | Consultas de tareas                                   |
+| `src/features/auth/db/auth.ts`   | Verificación de credenciales                          |
+| `src/features/*/hooks/`          | Hooks que consumen las consultas                      |
+| `metro.config.js`                | Soporte de SQLite en web (wasm + `SharedArrayBuffer`) |
+| `src/app/_layout.tsx`            | `SQLiteProvider` que abre la BD al iniciar            |
+
+## Tablas
+
+```sql
+users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    salt TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+
+tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    done INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+```
 
 ## Cómo funciona
 
 1. `SQLiteProvider` abre `app.db` y ejecuta `migrateDbIfNeeded` una sola vez.
 2. Mientras carga, no renderiza los hijos.
-3. Las pantallas usan `useSQLiteContext()` para obtener la conexión.
-4. Las consultas viven en `src/db/` y devuelven tipos de TypeScript, no filas
-   crudas.
+3. Las pantallas usan hooks de cada feature:
+    - `useUsers()` → lista de usuarios.
+    - `useUser(id)` → un usuario.
+    - `useTasks(userId)` → tareas y mutaciones.
+4. Las consultas SQL viven en `src/features/*/db` y devuelven tipos de
+   TypeScript, nunca filas crudas.
 
 ```tsx
-import { useSQLiteContext } from 'expo-sqlite';
-import { listNotes } from '@/db/notes';
+import { useTasks } from '@/features/tasks/hooks/use-tasks';
 
-const db = useSQLiteContext();
-const notes = await listNotes(db);
+const { tasks, loading, error, addTask, toggleTask, removeTask } = useTasks(userId);
 ```
 
-## Agregar una tabla nueva
+La pantalla no importa `expo-sqlite` ni las consultas.
+
+## Migraciones
+
+El esquema se versiona con `PRAGMA user_version`:
+
+- **Versión 1:** crea `users` y `tasks`.
+- **Versión 2:** datos de ejemplo y eliminación de la tabla `notes` del demo
+  anterior.
+
+Para agregar una tabla:
 
 1. Sube `DATABASE_VERSION` en `src/db/migrations.ts`.
-2. Añade el bloque de la nueva versión:
-
-```ts
-if (currentVersion === 1) {
-    await db.execAsync(`
-        CREATE TABLE courses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL
-        );
-    `);
-    currentVersion = 2;
-}
-
-await db.execAsync(`PRAGMA user_version = ${currentVersion}`);
-```
-
-3. Crea un archivo en `src/db/` con las consultas, siguiendo `notes.ts`.
+2. Añade el bloque de la nueva versión.
+3. Crea el archivo de consultas en la feature correspondiente.
+4. Crea el hook que la consuma.
 
 Las migraciones se ejecutan en orden y solo una vez por dispositivo. No borres
-ni reordenes las anteriores: los estudiantes ya tienen datos guardados.
+ni reordenes las anteriores.
+
+## Datos de demostración
+
+El seed crea tres usuarios y tres tareas por usuario:
+
+| Correo                  | Contraseña |
+| ----------------------- | ---------- |
+| `ana@istsucua.edu.ec`   | `demo123`  |
+| `luis@istsucua.edu.ec`  | `demo123`  |
+| `maria@istsucua.edu.ec` | `demo123`  |
+
+Las contraseñas se guardan como SHA-256 con sal (`src/lib/crypto.ts`). Es una
+demostración local: en producción se valida en un backend.
 
 ## Consultas
-
-`expo-sqlite` ofrece cuatro métodos principales:
 
 | Método                             | Uso                              |
 | ---------------------------------- | -------------------------------- |
@@ -71,42 +100,34 @@ texto del usuario en el SQL: eso es una inyección SQL.
 
 ```ts
 // Bien
-await db.runAsync('UPDATE notes SET title = ? WHERE id = ?', title, id);
+await db.runAsync('UPDATE tasks SET done = ? WHERE id = ?', done ? 1 : 0, id);
 
 // Mal
-await db.runAsync(`UPDATE notes SET title = '${title}' WHERE id = ${id}`);
+await db.runAsync(`UPDATE tasks SET done = ${done ? 1 : 0} WHERE id = ${id}`);
 ```
 
 ## Web
 
-SQLite en web usa una versión de SQLite compilada a WebAssembly y necesita
-`SharedArrayBuffer`. Por eso `metro.config.js` hace dos cosas:
+SQLite en web usa WebAssembly y necesita `SharedArrayBuffer`. `metro.config.js`
+agrega `wasm` a los assets y envía las cabeceras COOP/COEP en desarrollo.
 
-1. Agrega `wasm` a las extensiones de assets.
-2. Envía las cabeceras `Cross-Origin-Embedder-Policy` y
-   `Cross-Origin-Opener-Policy` en el servidor de desarrollo.
-
-Si algún día publicas la app en un hosting estático, ese hosting debe enviar las
-mismas cabeceras. En Expo Hosting se configuran desde el plugin de `expo-router`
-en `app.json`.
+Si publicas la app en un hosting estático, ese hosting debe enviar las mismas
+cabeceras. En Expo Hosting se configuran desde el plugin de `expo-router` en
+`app.json`.
 
 ## Cuándo pasar a una API REST
 
-SQLite es la opción correcta mientras los datos vivan en **un solo
-dispositivo**. Cambia a una API REST propia cuando necesites:
+SQLite es correcto mientras los datos vivan en **un solo dispositivo**. Cambia a
+una API REST propia cuando necesites:
 
 - compartir datos entre usuarios o dispositivos;
 - autenticación real;
 - reglas de negocio en el servidor;
 - respaldo centralizado.
 
-En ese caso, la app sigue teniendo una capa de datos (`src/db/` o
-`src/services/`) y solo cambia la implementación. Mantén las pantallas
-separadas del acceso a datos para no reescribirlas.
-
 ## Datos simples: `expo-sqlite/kv-store`
 
-Para ajustes, preferencias o una sesión, no hace falta una tabla. `expo-sqlite`
+Para ajustes, preferencias o la sesión, no hace falta una tabla. `expo-sqlite`
 incluye un almacén clave-valor compatible con `AsyncStorage`:
 
 ```ts
@@ -116,5 +137,4 @@ await Storage.setItem('theme', 'dark');
 const theme = await Storage.getItem('theme');
 ```
 
-Usa SQLite cuando los datos tengan estructura y consultas; usa `kv-store` cuando
-solo necesites guardar un valor.
+La sesión de la app lo usa a través de Zustand (`src/stores/session.ts`).

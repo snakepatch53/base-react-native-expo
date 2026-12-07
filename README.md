@@ -14,11 +14,14 @@ y TypeScript.
 
 La matriz completa y las reglas de actualización están en
 [`docs/versions.md`](docs/versions.md). La guía paso a paso para estudiantes
-está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). El perfil de
-VS Code y la instalación de la fuente Cascadia Code están en
+está en [`docs/guia-estudiantes.md`](docs/guia-estudiantes.md). La
+arquitectura y las reglas de carpetas están en
+[`docs/arquitectura.md`](docs/arquitectura.md). El perfil de VS Code y la
+instalación de la fuente Cascadia Code están en
 [`docs/vscode-perfil.md`](docs/vscode-perfil.md). Las convenciones de estilos
-están en [`docs/estilos.md`](docs/estilos.md) y el patrón de persistencia local
-en [`docs/sqlite.md`](docs/sqlite.md).
+están en [`docs/estilos.md`](docs/estilos.md), el patrón de persistencia local
+en [`docs/sqlite.md`](docs/sqlite.md) y las convenciones de estado en
+[`docs/estado.md`](docs/estado.md).
 
 ## Requisitos
 
@@ -68,9 +71,13 @@ debería integrarse.
 ## Estructura
 
 ```
-src/app/          rutas de Expo Router (cada archivo es una pantalla)
-src/components/   componentes reutilizables
-src/db/           base de datos SQLite: migraciones y consultas
+src/app/          rutas: (guest) para login, (auth) para el resto
+src/features/     auth, users y tasks (components, hooks, db)
+src/components/   ui, layout y common (Icon, ThemeToggle)
+src/db/           SQLite: migraciones y datos de ejemplo
+src/stores/       estado global de UI (sesión con Zustand)
+src/hooks/        hooks compartidos
+src/lib/          utilidades (hash de contraseña)
 src/global.css    Tailwind + Uniwind + tokens de la marca
 assets/           imágenes, iconos y splash
 docs/             documentación del proyecto
@@ -99,14 +106,42 @@ prop `className`. No hay `StyleSheet.create` en el proyecto.
 
 Convenciones completas: [`docs/estilos.md`](docs/estilos.md).
 
+## Estado
+
+- `useState` para estado local de una pantalla.
+- **Zustand** para estado global de UI, en `src/stores` (ejemplo: la sesión).
+  Siempre con selectores.
+- **SQLite** para datos persistentes del dominio.
+
+Guía completa: [`docs/estado.md`](docs/estado.md).
+
+## Autenticación (demo local)
+
+La app incluye login local con SQLite:
+
+- `(guest)/login` y `(auth)` están separadas con `Stack.Protected`.
+- La sesión se guarda con Zustand + `expo-sqlite/kv-store`.
+- La contraseña se guarda como SHA-256 con sal.
+
+Cuentas de prueba (contraseña `demo123`):
+
+| Correo                  |
+| ----------------------- |
+| `ana@istsucua.edu.ec`   |
+| `luis@istsucua.edu.ec`  |
+| `maria@istsucua.edu.ec` |
+
+> Es una autenticación **didáctica**. En producción se valida en un backend y
+> las rutas protegidas también se controlan en el servidor.
+
 ## Persistencia local
 
-La app incluye un ejemplo funcional de CRUD con `expo-sqlite` en la pestaña
-**Notas**:
+La app maneja **usuarios** y **tareas** con `expo-sqlite`:
 
-- `src/db/migrations.ts`: esquema y migraciones con `PRAGMA user_version`.
-- `src/db/notes.ts`: consultas tipadas (`listNotes`, `createNote`, `updateNote`,
-  `toggleNote`, `deleteNote`).
+- `src/db/migrations.ts`: esquema, migraciones y seed.
+- `src/features/users/db`: consultas de usuarios.
+- `src/features/tasks/db`: consultas de tareas.
+- `src/features/*/hooks`: carga, errores y mutaciones.
 - `metro.config.js`: configuración necesaria para que SQLite funcione en web
   (wasm y `SharedArrayBuffer`).
 
