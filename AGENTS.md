@@ -43,6 +43,10 @@ Docs: https://docs.expo.dev/eas/index.md
   values in components.
 - Brand tokens live in `src/global.css` (`@theme`): `brand-green`,
   `brand-navy`, `surface`, `card`, `ink`, etc.
+- Typography is **Inter**, loaded with `expo-font`/`@expo-google-fonts/inter`.
+  Import `Text` from `@/ui/common/text` (it applies `font-sans`); do not import
+  `Text` from `react-native`. Use `font-medium`, `font-semibold` and `font-bold`
+  for weights.
 - Use `dark:` variants for dark mode; do not branch on color scheme for styles.
 - Wrap third-party components with `withUniwind` when they need `className`.
 - Icons use `@/components/common/icon` (`Icon`), backed by

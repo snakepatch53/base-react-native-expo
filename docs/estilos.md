@@ -74,6 +74,53 @@ Regla rápida:
 
 Detalles en [`docs/arquitectura.md`](arquitectura.md).
 
+## Tipografía
+
+La app usa **Inter** en los pesos 400, 500, 600 y 700. Es una fuente open source
+(SIL OFL), legible en tamaños pequeños y con buen soporte para español.
+
+- Se carga con `useFonts` en `src/app/_layout.tsx` desde
+  `@expo-google-fonts/inter`.
+- La familia se define en `src/global.css`:
+
+    ```css
+    @theme {
+        --font-sans: 'Inter';
+    }
+    ```
+
+- `font-sans` aplica la familia; `font-medium`, `font-semibold` y `font-bold`
+  aplican los pesos 500, 600 y 700.
+- React Native **no hereda estilos**, así que existe un wrapper:
+  `src/ui/common/text.tsx`. Ese `Text` aplica `font-sans` siempre.
+
+```tsx
+import { Text } from '@/ui/common/text';
+
+<Text className="text-lg font-semibold text-ink dark:text-ink-dark">Hola</Text>;
+```
+
+- Importa `Text` desde `@/ui/common/text`, **no** desde `react-native`.
+- `TextField` ya aplica `font-sans` al `TextInput`.
+- Para otro componente que use `TextInput`, agrega `font-sans` a su `className`.
+
+### ¿Por qué `useFonts`?
+
+El config plugin de `expo-font` es más eficiente en builds nativos, pero **no
+funciona en Expo Go**. Como el curso usa Expo Go y web, se carga en runtime con
+`useFonts`, igual que Ionicons. Si más adelante se crea un development build, se
+puede migrar al plugin sin cambiar las clases.
+
+Si la fuente falla al cargar, el layout deja renderizar la app con la fuente del
+sistema (`fontsLoaded || fontError`), en vez de quedarse en blanco.
+
+### Agregar otra fuente
+
+1. Instala el paquete o copia los archivos a `assets/fonts`.
+2. Agrega los pesos en el `useFonts` de `src/app/_layout.tsx`.
+3. Define otra familia en `@theme`, por ejemplo `--font-display: 'Manrope'`.
+4. Crea una clase o wrapper si esa familia debe aplicarse de forma global.
+
 ## Tokens de la marca
 
 Definidos en `src/global.css` dentro de `@theme`:

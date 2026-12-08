@@ -1,6 +1,7 @@
+import { Text } from '@/ui/common/text';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
 import { ApiError } from '@/api/client';
 import { Icon } from '@/components/common/icon';

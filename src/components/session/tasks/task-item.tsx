@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
 import type { Task } from '@/db/tasks';

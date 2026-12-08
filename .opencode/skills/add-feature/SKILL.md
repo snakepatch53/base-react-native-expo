@@ -77,7 +77,16 @@ Ejemplo real:
 - `TaskItem` lo usan `my-tasks` y `users/[id]` →
   `components/session/tasks/task-item.tsx`.
 
-## 5. Datos
+## 5. UI
+
+- Importa `Text` desde `@/ui/common/text`, no desde `react-native`. Ese wrapper
+  aplica `font-sans` (Inter).
+- Usa `Button`, `TextField`, `Card`, `Avatar` y `EmptyState` de `@/ui/common`.
+- Iconos con `@/components/common/icon`.
+- `className` y tokens (`brand-green`, `brand-navy`, `surface`, `card`, `ink`).
+- No uses `StyleSheet.create` ni hexadecimales.
+
+## 6. Datos
 
 ### SQLite
 
@@ -104,7 +113,7 @@ export async function listItems(db: SQLiteDatabase): Promise<Item[]> {
 - La pantalla **no** llama `fetch` directamente.
 - Detalles en `docs/api.md`.
 
-## 6. Registra la tab
+## 7. Registra la tab
 
 En `src/app/(session)/_layout.tsx`:
 
@@ -122,7 +131,7 @@ En `src/app/(session)/_layout.tsx`:
 
 Verifica que el nombre coincida con el archivo/carpeta de la ruta.
 
-## 7. Tests
+## 8. Tests
 
 - Test al lado del archivo, sin `__tests__`: `button.tsx` → `button.test.tsx`.
 - Si la página tiene una pieza local, testéala dentro de la feature:
@@ -130,7 +139,7 @@ Verifica que el nombre coincida con el archivo/carpeta de la ruta.
 - No pongas tests en `src/app`: todo `.tsx` ahí es una ruta.
 - Si dos tests comparten helpers, muévelos a `src/test-utils/`.
 
-## 8. Verificación
+## 9. Verificación
 
 ```bash
 pnpm typecheck

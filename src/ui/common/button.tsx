@@ -1,4 +1,5 @@
-import { Pressable, Text } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { Pressable } from 'react-native';
 
 type Variant = 'primary' | 'secondary' | 'danger';
 

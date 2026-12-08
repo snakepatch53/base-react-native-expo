@@ -67,7 +67,9 @@ src/
 │       ├── card.tsx
 │       ├── empty-state.tsx
 │       ├── text-field.tsx
-│       └── text-field.test.tsx
+│       ├── text-field.test.tsx
+│       ├── text.tsx
+│       └── text.test.tsx
 │
 ├── layout/
 │   ├── session/                 # reservado

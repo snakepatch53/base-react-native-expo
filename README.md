@@ -16,6 +16,7 @@ y TypeScript.
 - **React Native:** 0.88.1
 - **React:** 19.3.0
 - **Estilos:** Uniwind + Tailwind CSS 4
+- **Tipografía:** Inter (Google Fonts)
 - **Node:** 24.15.0
 - **pnpm:** 12.18.0
 
@@ -25,7 +26,7 @@ y TypeScript.
 | ------------------------------------------------- | ------------------------------------------------------ | ----------------- |
 | [Guía para estudiantes](docs/guia-estudiantes.md) | Instalación, ejecución, Expo Go y problemas comunes    | Estudiantes       |
 | [Arquitectura](docs/arquitectura.md)              | Capas, ámbitos session/guest/common y features locales | Docente / agentes |
-| [Estilos](docs/estilos.md)                        | Uniwind, tokens, iconos, imports y modo oscuro         | Todos             |
+| [Estilos](docs/estilos.md)                        | Uniwind, tokens, tipografía, iconos y modo oscuro      | Todos             |
 | [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia             | Intermedio        |
 | [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                      | Intermedio        |
 | [APIs](docs/api.md)                               | Cliente HTTP, TanStack Query, tokens y errores         | Intermedio        |
@@ -158,6 +159,8 @@ prop `className`. No hay `StyleSheet.create` en el proyecto.
 ```
 
 - Tokens de la institución en `src/global.css` (`@theme`).
+- Tipografía **Inter** en `src/ui/common/text.tsx`; importa `Text` desde
+  `@/ui/common/text`, no desde `react-native`.
 - Modo claro/oscuro con `dark:`.
 - Componentes de terceros con `withUniwind` (por ejemplo `SafeAreaView`).
 - Iconos con `<Icon name="..." />` (Ionicons tipados).

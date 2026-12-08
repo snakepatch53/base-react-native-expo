@@ -1,4 +1,8 @@
 import '@/global.css';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
@@ -24,9 +28,26 @@ function AppReady({ children }: PropsWithChildren) {
 }
 
 export default function RootLayout() {
-    const [fontsLoaded] = useFonts({
-        Ionicons: require('@react-native-vector-icons/ionicons/fonts/Ionicons.ttf'),
-    });
+    const [fontsLoaded, fontError] = useFonts([
+        {
+            fontFamily: 'Inter',
+            fontDefinitions: [
+                { path: Inter_400Regular, weight: 400 },
+                { path: Inter_500Medium, weight: 500 },
+                { path: Inter_600SemiBold, weight: 600 },
+                { path: Inter_700Bold, weight: 700 },
+            ],
+        },
+        {
+            fontFamily: 'Ionicons',
+            fontDefinitions: [
+                {
+                    path: require('@react-native-vector-icons/ionicons/fonts/Ionicons.ttf'),
+                    weight: 400,
+                },
+            ],
+        },
+    ]);
     const hydrated = useSessionHydrated();
     const user = useSession((state) => state.user);
     const [queryClient] = useState(() => createQueryClient());
@@ -53,7 +74,7 @@ export default function RootLayout() {
         },
     };
 
-    const ready = fontsLoaded && hydrated;
+    const ready = (fontsLoaded || fontError) && hydrated;
 
     return (
         <View className="flex-1 items-center justify-center web:bg-zinc-200 web:sm:p-6 dark:web:bg-zinc-900">

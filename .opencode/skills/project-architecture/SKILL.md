@@ -15,6 +15,7 @@ tareas y demos de API. Antes de crear archivos, respeta estas reglas.
 - Uniwind + Tailwind CSS 4 (`className`, sin `StyleSheet`).
 - SQLite con `expo-sqlite`; estado global con Zustand + `kv-store`.
 - APIs remotas con TanStack Query y un cliente `fetch` propio.
+- Tipografía Inter cargada con `expo-font`; usa `Text` de `@/ui/common/text`.
 - Iconos Ionicons vía `@/components/common/icon`.
 
 ## Regla principal
@@ -46,15 +47,17 @@ Se aplica a `hooks`, `ui`, `layout`, `components` y `features`.
    `components`, `ui`, `layout` o `hooks`. No se duplica.
 7. **Estilos con `className`.** Tokens en `src/global.css` (`@theme`). No uses
    `StyleSheet.create` ni hexadecimales fuera de `global.css`.
-8. **La pantalla no toca datos directamente.** Usa hooks: SQLite con
+8. **Tipografía:** usa `Text` de `@/ui/common/text`, que aplica `font-sans`
+   (Inter). No importes `Text` desde `react-native`.
+9. **La pantalla no toca datos directamente.** Usa hooks: SQLite con
    `hooks/<ámbito>`, APIs con `useQuery`/`useMutation`.
-9. **`session` es el ámbito autenticado.** La verificación local está en
-   `src/db/credentials.ts`; el login en `src/hooks/guest/use-sign-in.ts`.
-10. **La sesión remota es una demo separada** (`stores/api-session.ts`); no se
+10. **`session` es el ámbito autenticado.** La verificación local está en
+    `src/db/credentials.ts`; el login en `src/hooks/guest/use-sign-in.ts`.
+11. **La sesión remota es una demo separada** (`stores/api-session.ts`); no se
     mezcla con `useSession`.
-11. **Un solo sistema de tabs** (React Navigation de Expo Router) en
+12. **Un solo sistema de tabs** (React Navigation de Expo Router) en
     `src/app/(session)/_layout.tsx`. No agregues `NativeTabs` ni `expo-router/ui`.
-12. **No uses `@expo/vector-icons`** (deprecado); usa el wrapper `Icon`.
+13. **No uses `@expo/vector-icons`** (deprecado); usa el wrapper `Icon`.
 
 ## Mapa
 
@@ -157,6 +160,7 @@ Ejemplo:
 - Estructura de pantalla → `src/layout/<ámbito>`.
 - Composición reutilizable en 2+ páginas → `src/components/<ámbito>/<dominio>`.
 - Si solo lo usa una página → `src/features/<ámbito>/<ruta>`.
+- Para texto usa `Text` de `@/ui/common/text`, no el de `react-native`.
 - Usa `className` y los tokens (`brand-green`, `brand-navy`, `surface`, `card`,
   `ink`, etc.).
 

@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSignIn } from '@/hooks/guest/use-sign-in';
 import { Button } from '@/ui/common/button';

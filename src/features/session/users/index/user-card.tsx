@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
 import type { User } from '@/db/users';

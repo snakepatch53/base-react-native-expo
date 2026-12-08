@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
 import { ThemeToggle } from '@/components/common/theme-toggle';

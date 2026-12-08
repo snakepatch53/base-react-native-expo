@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import type { IoniconsIconName } from '@react-native-vector-icons/ionicons';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
 

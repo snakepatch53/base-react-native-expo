@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { View } from 'react-native';
 
 import { getInitials } from '@/lib/format';
 

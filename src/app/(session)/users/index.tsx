@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import { Link } from 'expo-router';
-import { ActivityIndicator, Pressable, ScrollView, Text } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView } from 'react-native';
 
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { UserCard } from '@/features/session/users/index/user-card';

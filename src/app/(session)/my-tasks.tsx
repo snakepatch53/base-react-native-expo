@@ -1,4 +1,5 @@
-import { ActivityIndicator, ScrollView, Text } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { ActivityIndicator, ScrollView } from 'react-native';
 
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { TaskItem } from '@/components/session/tasks/task-item';

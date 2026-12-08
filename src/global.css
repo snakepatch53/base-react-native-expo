@@ -13,6 +13,7 @@ body,
 }
 
 @theme {
+    --font-sans: 'Inter';
     --color-brand-green: #009a22;
     --color-brand-green-dark: #007a1b;
     --color-brand-green-soft: #e6f5ea;

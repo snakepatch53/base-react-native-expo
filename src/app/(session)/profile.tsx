@@ -1,4 +1,5 @@
-import { ScrollView, Text, View } from 'react-native';
+import { Text } from '@/ui/common/text';
+import { ScrollView, View } from 'react-native';
 
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { Screen, ScreenHeader } from '@/layout/common/screen';

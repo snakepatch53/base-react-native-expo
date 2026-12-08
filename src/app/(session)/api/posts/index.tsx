@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import { Link, router } from 'expo-router';
-import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/common/icon';
 import { ThemeToggle } from '@/components/common/theme-toggle';

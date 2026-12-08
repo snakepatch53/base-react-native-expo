@@ -1,5 +1,6 @@
+import { Text } from '@/ui/common/text';
 import type { PropsWithChildren, ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 
