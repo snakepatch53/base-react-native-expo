@@ -12,6 +12,25 @@ pnpm test:watch    # modo interactivo
 pnpm check         # typecheck + lint + format + tests
 ```
 
+## Ejecutar un test específico
+
+```bash
+pnpm test -- src/ui/common/button.test.tsx
+```
+
+El `--` separa los argumentos de pnpm de los que recibe Jest. También funciona en
+modo watch:
+
+```bash
+pnpm test:watch -- src/ui/common/button.test.tsx
+```
+
+Para ver todos los tests que Jest va a ejecutar:
+
+```bash
+pnpm exec jest --listTests
+```
+
 ## Configuración
 
 En `package.json`:
@@ -48,6 +67,25 @@ Ventajas:
 
 **En `app` no se ponen tests.** Todo `.tsx` ahí es una ruta de Expo Router. Se
 prueban las piezas de `features`, `hooks`, `components`, `ui` o `lib`.
+
+## Cómo encuentra Jest los tests
+
+No configuramos `testMatch`: usamos los patrones por defecto de Jest.
+
+```text
+**/__tests__/**/*.?([mc])[jt]s?(x)
+**/?(*.)+(spec|test).?([mc])[jt]s?(x)
+```
+
+En la práctica:
+
+- `button.test.tsx` → se ejecuta.
+- `client.test.ts` → se ejecuta.
+- `button-test.tsx` fuera de `__tests__` → no se ejecuta.
+- Cualquier archivo dentro de `__tests__` → se ejecuta (aunque no lo usamos).
+
+Cada archivo que coincide es una suite independiente. No hay un archivo
+`index.test.ts` que importe a los demás.
 
 ## Estructura
 
