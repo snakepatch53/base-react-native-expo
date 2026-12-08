@@ -22,7 +22,7 @@ pnpm test                     # Jest + Testing Library
 pnpm check                    # typecheck + lint + format + tests
 pnpm doctor                   # expo-doctor
 pnpm eas:login                # EAS login (one time)
-pnpm eas:init                 # link project to Expo (one time per fork)
+pnpm eas:init                 # link project to Expo (one time per repository)
 pnpm build:apk                # APK in the EAS cloud
 ```
 
@@ -37,7 +37,7 @@ EAS cloud; do not require students to install Android Studio.
 
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. EAS CLI is **not** a project dependency: run it through `pnpm dlx eas-cli@28.2.0` or the scripts in `package.json` (`pnpm eas:...`, `pnpm build:apk`). Do not add `eas-cli` to dependencies; `expo-doctor` flags that.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Styling

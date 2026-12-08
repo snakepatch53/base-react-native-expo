@@ -17,7 +17,7 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | Jest        | `30.5.2`           | `package.json`                         |
 | jest-expo   | `58.0.16`          | `package.json`                         |
 | RNTL        | `14.1.1`           | `package.json`                         |
-| EAS CLI     | `28.2.0`           | `devDependencies` en `package.json`    |
+| EAS CLI     | `28.2.0`           | scripts de `package.json` (`pnpm dlx`) |
 
 ## SDK de la aplicación
 

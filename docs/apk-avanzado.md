@@ -50,6 +50,26 @@ No agregues `"corepack": true` junto con `"pnpm"`. En la prueba real, EAS creó 
 shim de pnpm con corepack y luego `npm -g install pnpm` falló con `EEXIST`. Sin
 `corepack`, EAS instala pnpm correctamente.
 
+## EAS CLI sin dependencia local
+
+`eas-cli` **no** se instala en `node_modules`. Los scripts lo ejecutan con una
+versión fija:
+
+```json
+"eas": "pnpm dlx eas-cli@28.2.0",
+"build:apk": "pnpm dlx eas-cli@28.2.0 build -p android --profile preview"
+```
+
+Esto es importante porque `expo-doctor` marca dos problemas si EAS CLI está en
+las dependencias:
+
+- el script `eas` choca con `node_modules/.bin/eas`;
+- EAS CLI no debería instalarse localmente.
+
+Con `pnpm dlx`, los comandos siguen siendo los mismos para el estudiante
+(`pnpm eas:login`, `pnpm eas:init`, `pnpm build:apk`), pero no se agrega peso al
+proyecto ni se rompe `expo-doctor`.
+
 ## Versiones de la app
 
 `app.json` define la versión visible:
@@ -109,7 +129,7 @@ ec.edu.istsucua.app
 
 Si dos estudiantes instalan sus APK en el mismo dispositivo, Android reemplaza
 la app anterior porque el paquete es el mismo. Para prácticas individuales no
-hay problema. Si comparten dispositivo, cambia el package en tu fork:
+hay problema. Si comparten dispositivo, cambia el package en tu repositorio:
 
 ```json
 "android": {
@@ -149,9 +169,10 @@ no se recomienda para equipos de bajos recursos.
 | `projectId` faltante                | No ejecutaste `pnpm eas:init`      | Ejecuta `pnpm eas:init`                        |
 | Falla al instalar dependencias      | Node/pnpm distintos a los del repo | Revisa `node` y `pnpm` en `eas.json`           |
 | `Failed to install pnpm` + `EEXIST` | `corepack: true` junto con `pnpm`  | Quita `corepack`; EAS instala pnpm con npm     |
+| `expo-doctor` falla por EAS CLI     | `eas-cli` en `dependencies`        | Quítalo; usa `pnpm dlx` en los scripts         |
 | Build en cola mucho tiempo          | Plan gratuito, hora pico           | Espera o compila fuera de horas pico           |
 | El APK no instala                   | Origen desconocido bloqueado       | Permite instalar apps del navegador/archivos   |
-| Instala y reemplaza otra app        | Mismo `android.package`            | Cambia el package en tu fork                   |
+| Instala y reemplaza otra app        | Mismo `android.package`            | Cambia el package en tu repositorio            |
 | Cambió la firma                     | Otro proyecto EAS o keystore       | Usa el mismo proyecto y `pnpm eas:credentials` |
 
 ## Reutilizar el proyecto EAS
@@ -172,8 +193,8 @@ El vínculo con EAS vive en `app.json`:
 - No borres el proyecto en Expo si quieres conservar el keystore y el historial
   de builds.
 - No mezcles el `projectId` de tu cuenta con el de otro estudiante.
-- En un repositorio compartido, el `projectId` no debería formar parte de la
-  plantilla base: cada fork usa el suyo.
+- En la plantilla base, el `projectId` no debería estar: cada estudiante usa el
+  suyo.
 
 ## Resumen de comandos
 

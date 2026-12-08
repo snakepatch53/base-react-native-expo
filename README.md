@@ -63,6 +63,11 @@ Expo Go, y el APK se compila en la nube con EAS.
 
 ## Instalación
 
+> **Estudiantes:** si es tu primera vez, primero sigue la
+> [guía para estudiantes](docs/guia-estudiantes.md). Allí se explica cómo
+> instalar Git, clonar el proyecto, eliminar el `.git` original y crear tu
+> propio repositorio independiente. **No necesitas hacer fork.**
+
 ```bash
 corepack enable
 pnpm install --frozen-lockfile

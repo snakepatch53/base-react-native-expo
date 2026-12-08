@@ -1,13 +1,135 @@
 # Guía para estudiantes
 
-Esta guía asume que acabas de clonar el repositorio y que **nunca** has
-instalado nada de este stack. Sigue los pasos en orden y no te saltes ninguno.
+Esta guía empieza desde cero: instalar Git, clonar el proyecto, crear tu propio
+repositorio, instalar Node/pnpm y levantar la app. Sigue los pasos en orden y no
+te saltes ninguno.
 
-Tiempo estimado la primera vez: 10-15 minutos (la mayoría es la descarga).
+Tiempo estimado la primera vez: 20-30 minutos (la mayoría es la descarga).
 
 ---
 
-## 1. Instalar Node.js 24
+## 1. Clonar el proyecto y crear tu repositorio
+
+En este curso **cada estudiante tendrá su propio repositorio independiente**.
+No vas a trabajar directamente sobre el repositorio base.
+
+**No necesitas hacer fork.** El único flujo del curso es clonar el repositorio
+base y eliminar `.git` para independizarte.
+
+### 1.1 Instalar Git
+
+**Windows:** descarga Git for Windows desde
+<https://git-scm.com/download/win> e instala con las opciones por defecto.
+Después abre una terminal nueva y verifica:
+
+```powershell
+git --version
+```
+
+Si el comando no existe, cierra y vuelve a abrir la terminal.
+
+**macOS:**
+
+```bash
+xcode-select --install
+# o
+brew install git
+```
+
+**Linux (Debian/Ubuntu):**
+
+```bash
+sudo apt install git
+```
+
+Verifica en todos los casos:
+
+```bash
+git --version
+```
+
+### 1.2 Configurar tu identidad
+
+Git necesita saber quién hace los commits:
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu-correo@ejemplo.com"
+```
+
+### 1.3 Clonar el repositorio base
+
+Pide al docente la URL del repositorio base y ejecuta:
+
+```bash
+git clone <URL-DEL-REPOSITORIO-BASE>
+cd base-react-native-expo
+```
+
+### 1.4 Eliminar la referencia al repositorio base
+
+Este paso hace que el proyecto sea **tuyo** y no tenga relación con el
+repositorio original.
+
+**Windows PowerShell:**
+
+```powershell
+Remove-Item -Recurse -Force .git
+```
+
+**macOS / Linux:**
+
+```bash
+rm -rf .git
+```
+
+Comprueba que ya no es un repositorio Git:
+
+```bash
+git status
+```
+
+Debe responder algo como `not a git repository`.
+
+> Haz esto solo en tu copia clonada. Nunca borres el `.git` del repositorio
+> original o del repositorio del docente.
+
+### 1.5 Crear tu repositorio en GitHub
+
+1. Inicia sesión en <https://github.com>.
+2. Crea un repositorio nuevo.
+3. Usa un nombre como `base-react-native-expo-tuapellido`.
+4. **No** marques “Add a README”, “Add .gitignore” ni “Choose a license”.
+   El repositorio debe quedar vacío.
+
+### 1.6 Inicializar y subir tu proyecto
+
+```bash
+git init
+git add .
+git commit -m "Proyecto inicial"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
+git push -u origin main
+```
+
+La primera vez, Git Credential Manager abrirá el navegador para que inicies
+sesión en GitHub. Autoriza el acceso y vuelve a la terminal.
+
+Verifica que el remoto sea el tuyo:
+
+```bash
+git remote -v
+```
+
+Debe aparecer tu usuario y tu repositorio.
+
+> Si GitHub te muestra un README porque creaste el repositorio con contenido,
+> el `push` será rechazado. Lo más simple es crear otro repositorio vacío.
+
+---
+
+## 2. Instalar Node.js 24
 
 La versión exacta está en `.nvmrc`: **24.15.0**. Cualquier versión de Node 24
 sirve, pero 22 y 26 **no**.
@@ -50,7 +172,7 @@ Si no tienes ninguno de los dos, instala Node desde
 
 ---
 
-## 2. Activar pnpm
+## 3. Activar pnpm
 
 El proyecto se instala **solo con pnpm**. `npm install` y `yarn` están
 bloqueados a propósito.
@@ -79,7 +201,7 @@ pnpm -v
 
 ---
 
-## 3. Instalar dependencias
+## 4. Instalar dependencias
 
 Desde la raíz del proyecto:
 
@@ -97,7 +219,7 @@ roto.
 
 ---
 
-## 4. Ejecutar la app
+## 5. Ejecutar la app
 
 ### En el navegador (camino garantizado)
 
@@ -135,7 +257,7 @@ El túnel funciona desde cualquier red, pero es más lento.
 
 ---
 
-## 5. Comandos del día a día
+## 6. Comandos del día a día
 
 | Comando          | Para qué                                       |
 | ---------------- | ---------------------------------------------- |
@@ -166,8 +288,8 @@ pnpm eas:init      # una vez por proyecto
 pnpm build:apk     # APK de prueba/entrega
 ```
 
-`eas:init` vincula tu fork con tu cuenta de Expo y agrega un `projectId` en
-`app.json`. Ese cambio es tuyo: no lo envíes al repositorio base.
+`eas:init` vincula tu repositorio con tu cuenta de Expo y agrega un `projectId`
+en `app.json`. Ese cambio es tuyo y forma parte de tu repositorio.
 
 El plan gratuito incluye **15 builds de Android al mes**, con cola de baja
 prioridad. Por eso: desarrolla con Expo Go o web y genera APK solo para la
@@ -178,7 +300,7 @@ Detalles técnicos: [`docs/apk-avanzado.md`](apk-avanzado.md).
 
 ---
 
-## 6. Datos, sesión y persistencia
+## 7. Datos, sesión y persistencia
 
 La app base maneja **usuarios, login y tareas** con SQLite. Es el patrón que
 deben seguir para guardar datos en el dispositivo, sin backend:
@@ -254,7 +376,7 @@ El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
 
 ---
 
-## 7. Reglas del proyecto
+## 8. Reglas del proyecto
 
 1. **Solo pnpm.** No generes `package-lock.json` ni `yarn.lock`.
 2. **No actualices dependencias por tu cuenta.** Ni `npm update`, ni
@@ -276,7 +398,7 @@ El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
 
 ---
 
-## 8. Problemas frecuentes
+## 9. Problemas frecuentes
 
 ### "Este proyecto usa pnpm, no npm ni yarn"
 
@@ -325,7 +447,7 @@ avisa al docente. Mientras tanto usa `pnpm web`.
 
 ---
 
-## 9. Editor recomendado (opcional)
+## 10. Editor recomendado (opcional)
 
 El curso tiene un perfil de VS Code con tema, iconos y extensiones. Incluye la
 fuente Cascadia Code (hay que instalarla aparte) y **Easy CodeSnap** para hacer

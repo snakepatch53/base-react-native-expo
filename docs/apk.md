@@ -81,8 +81,8 @@ pnpm eas:init --id <tu-project-id>
 ```
 
 Puedes encontrar el ID en Expo → tu proyecto → Settings, o en el `app.json` de
-tu copia anterior. Si ya está vinculado, `pnpm eas project:info` también muestra
-la información.
+tu repositorio anterior. Si ya está vinculado, `pnpm eas project:info` también
+muestra la información.
 
 ### ¿Cuándo uso cada comando?
 

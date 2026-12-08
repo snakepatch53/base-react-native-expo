@@ -1,4 +1,4 @@
+engineStrict: true
+
 allowBuilds:
     '@parcel/watcher': true
-    dtrace-provider: true
-    protobufjs: true
