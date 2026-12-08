@@ -20,6 +20,14 @@ y TypeScript.
 - **Node:** 24.15.0
 - **pnpm:** 12.18.0
 
+## Video tutorial
+
+Recorrido completo: instalar Git, clonar e independizar el proyecto, crear el
+repositorio en GitHub, configurar Node y pnpm, y levantar la app en web y en
+Expo Go. Incluye voz en off y subtítulos.
+
+https://github.com/user-attachments/assets/08d6210c-ecda-45e3-b421-16343933f0b1
+
 ## Documentación
 
 | Documento                                         | Qué encontrarás                                        | Para              |
