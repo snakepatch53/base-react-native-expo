@@ -231,7 +231,7 @@ jest.spyOn(globalThis, 'fetch').mockResolvedValue({
 } as Response);
 ```
 
-Casos cubiertos en `src/api/__tests__/client-test.ts`:
+Casos cubiertos en `src/api/client.test.ts`:
 
 - URL y headers correctos;
 - error HTTP con `ApiError` y mensaje del body;

@@ -195,6 +195,16 @@ src/features/<ámbito>/<ruta>/                   UI local de la página
 - Suscríbete con selectores: `useStore((s) => s.campo)`.
 - No dupliques filas de SQLite ni datos remotos en el store.
 
+## Tests
+
+- El test vive al lado del archivo: `button.tsx` → `button.test.tsx`,
+  `use-posts.ts` → `use-posts.test.tsx`.
+- No uses carpetas `__tests__` ni un árbol `tests/` paralelo.
+- No pongas tests en `src/app`: todo `.tsx` ahí es una ruta. Testea las piezas
+  de `features` o los hooks/componentes que usa.
+- Si dos o más tests comparten helpers, créalos en `src/test-utils/`.
+- Documentación: `docs/testing.md`.
+
 ## Comandos
 
 ```bash

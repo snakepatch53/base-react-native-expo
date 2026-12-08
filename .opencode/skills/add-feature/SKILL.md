@@ -122,7 +122,15 @@ En `src/app/(session)/_layout.tsx`:
 
 Verifica que el nombre coincida con el archivo/carpeta de la ruta.
 
-## 7. Verificación
+## 7. Tests
+
+- Test al lado del archivo, sin `__tests__`: `button.tsx` → `button.test.tsx`.
+- Si la página tiene una pieza local, testéala dentro de la feature:
+  `features/<ámbito>/<ruta>/<pieza>.test.tsx`.
+- No pongas tests en `src/app`: todo `.tsx` ahí es una ruta.
+- Si dos tests comparten helpers, muévelos a `src/test-utils/`.
+
+## 8. Verificación
 
 ```bash
 pnpm typecheck

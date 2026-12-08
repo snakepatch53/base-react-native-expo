@@ -100,11 +100,14 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Testing
 
 - Tests use **jest-expo**, **Jest 30** and **@testing-library/react-native 14**.
-- Colocate them in `__tests__/*-test.ts` or `__tests__/*-test.tsx`, following
-  the same layer/access rule as the code (`ui/common`, `api`, `hooks/session/...`,
-  `features/<level>/<route>`).
+- Colocate each test next to the file it covers, using `.test.ts` or
+  `.test.tsx` (`button.tsx` → `button.test.tsx`). Do not create `__tests__`
+  folders or a parallel `tests/` tree.
+- Do not put tests in `src/app`: every `.tsx` there is a route. Test the
+  page-local pieces in `features`, or the hooks/components they use.
 - Cover pure logic and component behavior. `jest-expo` mocks native modules;
   mock `expo-sqlite` for data hooks.
+- If two or more tests need the same helper, put it in `src/test-utils/`.
 - Run `pnpm test` (or `pnpm check` for everything) before finishing.
 - Docs: `docs/testing.md`
 

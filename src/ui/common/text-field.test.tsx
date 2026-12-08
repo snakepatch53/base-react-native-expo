@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { TextField } from '../text-field';
+import { TextField } from './text-field';
 
 describe('<TextField />', () => {
     it('muestra label y error', async () => {

@@ -1,4 +1,4 @@
-import { ApiError, createApiClient } from '../client';
+import { ApiError, createApiClient } from './client';
 
 const api = createApiClient('https://example.test');
 

@@ -27,10 +27,10 @@ src/
 │
 ├── api/                         # acceso remoto
 │   ├── client.ts                # fetch + ApiError + timeout
+│   ├── client.test.ts
 │   ├── query-client.ts          # TanStack Query
 │   ├── auth.ts                  # API remota de autenticación
-│   ├── posts.ts                 # endpoints y tipos de posts
-│   └── __tests__/
+│   └── posts.ts                 # endpoints y tipos de posts
 │
 ├── db/                          # acceso local (SQLite)
 │   ├── migrations.ts            # esquema, versiones y seed
@@ -47,7 +47,7 @@ src/
 │   │   │   └── use-tasks.ts
 │   │   ├── posts/
 │   │   │   ├── use-posts.ts
-│   │   │   └── __tests__/
+│   │   │   └── use-posts.test.tsx
 │   │   ├── api-session/
 │   │   │   └── use-api-auth.ts
 │   │   └── use-tab-theme.ts
@@ -61,11 +61,13 @@ src/
 │   ├── guest/                   # reservado: primitivos exclusivos de guest
 │   └── common/                  # primitivos compartidos
 │       ├── avatar.tsx
+│       ├── avatar.test.tsx
 │       ├── button.tsx
+│       ├── button.test.tsx
 │       ├── card.tsx
 │       ├── empty-state.tsx
 │       ├── text-field.tsx
-│       └── __tests__/
+│       └── text-field.test.tsx
 │
 ├── layout/
 │   ├── session/                 # reservado
@@ -108,6 +110,10 @@ src/
 ```
 
 Los directorios marcados como **reservado** no se crean hasta que exista una pieza exclusiva de ese ámbito. Hoy todo lo de `ui` y `layout` es `common`.
+
+Los tests viven **al lado del archivo** con `.test.ts` o `.test.tsx`, sin
+carpetas `__tests__`. En `app` no se ponen tests porque todo `.tsx` ahí es una
+ruta; se prueban las piezas de `features` y los hooks/componentes.
 
 ## Ámbitos de acceso
 

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react-native';
 import type { PropsWithChildren } from 'react';
 
-import { usePost, usePosts } from '../use-posts';
+import { usePost, usePosts } from './use-posts';
 
 function createWrapper() {
     const queryClient = new QueryClient({

@@ -1,4 +1,4 @@
-import { getInitials } from '../format';
+import { getInitials } from './format';
 
 describe('getInitials', () => {
     it('usa las iniciales de las dos primeras palabras', () => {

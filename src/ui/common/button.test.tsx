@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { Button } from '../button';
+import { Button } from './button';
 
 describe('<Button />', () => {
     it('renderiza el texto y responde al press', async () => {

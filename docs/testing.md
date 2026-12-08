@@ -26,30 +26,56 @@ En `pnpm-workspace.yaml`: `allowBuilds` para `@parcel/watcher`, que Jest usa en
 modo watch. Sin esa aprobación, `pnpm install` falla con
 `ERR_PNPM_IGNORED_BUILDS`.
 
-## Estructura
+## Convención: el test vive al lado del archivo
 
-Los tests viven junto al código, en `__tests__/`, con sufijo `-test.ts` o
-`-test.tsx`:
+No usamos carpetas `__tests__`. El test se coloca junto al archivo que prueba y
+lleva el mismo nombre con `.test.ts` o `.test.tsx`:
+
+```
+button.tsx        → button.test.tsx
+use-posts.ts      → use-posts.test.tsx
+client.ts         → client.test.ts
+format.ts         → format.test.ts
+```
+
+Ventajas:
+
+- El test hereda automáticamente el ámbito (`session`, `guest`, `common`), la
+  capa y el dominio.
+- No hay un árbol paralelo de tests.
+- Encontrar el test es inmediato: está al lado del archivo.
+- Jest detecta `.test.ts(x)` por defecto; no hace falta configuración extra.
+
+**En `app` no se ponen tests.** Todo `.tsx` ahí es una ruta de Expo Router. Se
+prueban las piezas de `features`, `hooks`, `components`, `ui` o `lib`.
+
+## Estructura
 
 ```
 src/
-├── lib/__tests__/format-test.ts
-├── ui/common/__tests__/button-test.tsx
-├── api/__tests__/client-test.ts
-└── hooks/session/posts/__tests__/use-posts-test.tsx
+├── api/
+│   ├── client.ts
+│   └── client.test.ts
+├── lib/
+│   ├── format.ts
+│   └── format.test.ts
+├── ui/common/
+│   ├── button.tsx
+│   └── button.test.tsx
+├── hooks/session/posts/
+│   ├── use-posts.ts
+│   └── use-posts.test.tsx
+└── features/session/my-tasks/
+    ├── task-form.tsx
+    └── task-form.test.tsx
 ```
-
-Sigue la misma regla que el código:
-
-- Un test de una capa global va en `api`, `db`, `hooks`, `ui`, `layout` o
-  `components`.
-- Un test de una página va en `features/<ámbito>/<ruta>/__tests__/`.
-- Un test de un helper puro va en `lib/__tests__/`.
 
 ## Ejemplo: función pura
 
+`src/lib/format.test.ts`:
+
 ```ts
-import { getInitials } from '../format';
+import { getInitials } from './format';
 
 describe('getInitials', () => {
     it('usa las iniciales de las dos primeras palabras', () => {
@@ -60,10 +86,12 @@ describe('getInitials', () => {
 
 ## Ejemplo: componente
 
+`src/ui/common/button.test.tsx`:
+
 ```tsx
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { Button } from '../button';
+import { Button } from './button';
 
 it('responde al press', async () => {
     const onPress = jest.fn();
@@ -81,11 +109,13 @@ it('responde al press', async () => {
 
 ## Ejemplo: hook con TanStack Query
 
-`src/hooks/session/posts/__tests__/use-posts-test.tsx`:
+`src/hooks/session/posts/use-posts.test.tsx`:
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react-native';
+
+import { usePosts } from './use-posts';
 
 const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: 0 } },
@@ -106,8 +136,8 @@ await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
 ## Ejemplo: cliente HTTP
 
-`src/api/__tests__/client-test.ts` cubre URL, headers, `ApiError` y red.
-Puedes reutilizar este mock de respuesta:
+`src/api/client.test.ts` cubre URL, headers, `ApiError` y red. Puedes reutilizar
+este mock de respuesta:
 
 ```ts
 function jsonResponse(body: unknown, status = 200) {
@@ -118,6 +148,23 @@ function jsonResponse(body: unknown, status = 200) {
     } as Response;
 }
 ```
+
+## Tests de página
+
+Las rutas de `app` son delgadas: la lógica y la UI local viven en `features`.
+Por eso los tests de página se colocan dentro de la feature:
+
+```
+features/guest/login/login-form.test.tsx
+features/session/users/index/user-card.test.tsx
+features/session/my-tasks/task-form.test.tsx
+features/session/api/posts/index/post-card.test.tsx
+```
+
+- Prueba el componente o hook local, no el archivo de ruta.
+- Si necesitas probar navegación, usa `expo-router/testing-library` o renderiza
+  la composición de la página.
+- No hace falta E2E para esta base.
 
 ## Qué testear
 
@@ -145,6 +192,19 @@ Los tests actuales cubren UI, helpers, el cliente HTTP y un hook de TanStack
 Query. Pruebas de integración con la base real se pueden agregar más adelante con
 una base en memoria o E2E.
 
+## Helpers compartidos
+
+Primero deja los mocks y helpers dentro del test. Si dos o más tests necesitan lo
+mismo, crea `src/test-utils/`:
+
+```
+src/test-utils/
+├── query-client.tsx     # wrapper de QueryClient para renderHook
+└── http.ts              # jsonResponse, fetch mock
+```
+
+No crees un árbol `tests/` paralelo ni carpetas `__tests__` para los helpers.
+
 ## CI
 
 `.github/workflows/ci.yml` ejecuta `pnpm test` además de typecheck, lint, formato
@@ -157,3 +217,5 @@ y `expo-doctor`. Si un test falla, el PR no debería integrarse.
   `transformIgnorePatterns`.
 - Módulo nativo no disponible: mockéalo con `jest.mock`.
 - Avisos de `act(...)`: usa `await render` o `waitFor` de RNTL.
+- El test no aparece: debe terminar en `.test.ts` o `.test.tsx` y estar fuera de
+  `app`.
