@@ -26,6 +26,8 @@ Recorrido completo: instalar Git, clonar e independizar el proyecto, crear el
 repositorio en GitHub, configurar Node y pnpm, y levantar la app en web y en
 Expo Go. Incluye voz en off y subtítulos.
 
+<!-- Video hospedado como adjunto del issue #1. No borrar ese issue: la URL del reproductor dejaría de funcionar. -->
+
 https://github.com/user-attachments/assets/08d6210c-ecda-45e3-b421-16343933f0b1
 
 ## Documentación
