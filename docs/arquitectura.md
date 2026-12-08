@@ -251,6 +251,7 @@ La demo remota es independiente del login local. Está explicada en
 - [`docs/sqlite.md`](sqlite.md): tablas, migraciones y hooks de datos.
 - [`docs/estilos.md`](estilos.md): Tailwind/Uniwind, iconos y ubicación de componentes.
 - [`docs/testing.md`](testing.md): Jest, RNTL y mocking.
+- [`docs/apk.md`](apk.md): generar un APK con EAS Build en la nube.
 
 ## Skills para agentes
 

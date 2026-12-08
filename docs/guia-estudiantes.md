@@ -156,6 +156,25 @@ Antes de entregar una práctica:
 pnpm check
 ```
 
+### Generar un APK
+
+El APK se genera en la nube con EAS Build; no necesitas Android Studio.
+
+```bash
+pnpm eas:login     # una vez
+pnpm eas:init      # una vez por proyecto
+pnpm build:apk     # APK de prueba/entrega
+```
+
+`eas:init` vincula tu fork con tu cuenta de Expo y agrega un `projectId` en
+`app.json`. Ese cambio es tuyo: no lo envíes al repositorio base.
+
+El plan gratuito incluye **15 builds de Android al mes**, con cola de baja
+prioridad. Por eso: desarrolla con Expo Go o web y genera APK solo para la
+entrega. No lo dejes para el último momento.
+
+Guía completa: [`docs/apk.md`](apk.md).
+
 ---
 
 ## 6. Datos, sesión y persistencia

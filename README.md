@@ -30,6 +30,7 @@ y TypeScript.
 | [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia             | Intermedio        |
 | [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                      | Intermedio        |
 | [APIs](docs/api.md)                               | Cliente HTTP, TanStack Query, tokens y errores         | Intermedio        |
+| [APK / EAS Build](docs/apk.md)                    | Generar un APK en la nube y firmar la app              | Todos             |
 | [Tests](docs/testing.md)                          | Jest, RNTL, ejemplos y mocking                         | Todos             |
 | [Versiones](docs/versions.md)                     | Matriz de versiones y proceso de upgrade               | Docente           |
 | [Perfil de VS Code](docs/vscode-perfil.md)        | Perfil, Cascadia Code y extensiones                    | Estudiantes       |
@@ -40,6 +41,7 @@ y TypeScript.
 - Crear una pantalla o desagregar una página → [Arquitectura](docs/arquitectura.md) + skill `add-feature`.
 - Tocar la base de datos → [SQLite](docs/sqlite.md) + skill `sqlite-migration`.
 - Consumir una API o login remoto → [APIs](docs/api.md).
+- Generar un APK para Android → [APK / EAS Build](docs/apk.md).
 - Login o sesión → [Estado](docs/estado.md) + skill `auth-session`.
 - Actualizar el SDK → [Versiones](docs/versions.md).
 
@@ -51,10 +53,11 @@ y TypeScript.
 - Node.js 24 (ver `.nvmrc`)
 - pnpm 12 (vía Corepack)
 - Un navegador, y opcionalmente Expo Go en el celular
+- Cuenta gratuita de Expo (solo para generar APK con EAS)
 - Opcional: [perfil de VS Code del curso](https://vscode.dev/profile/github/8e256a1639f9993fb574151dab6a454d)
 
 No hace falta Xcode, Android Studio ni JDK: la app se ejecuta en la web o en
-Expo Go.
+Expo Go, y el APK se compila en la nube con EAS.
 
 ## Instalación
 
@@ -77,6 +80,19 @@ pnpm tunnel    # QR accesible desde cualquier red
 En web la app se muestra dentro de un marco de teléfono de 430×844 px con la
 navegación abajo, para que el resultado coincida con Expo Go. En un teléfono
 real ocupa toda la pantalla.
+
+## APK para Android
+
+El APK se genera en la nube con EAS Build; no hace falta Android Studio.
+
+```bash
+pnpm eas:login     # una vez
+pnpm eas:init      # una vez por proyecto
+pnpm build:apk     # APK de prueba/entrega
+```
+
+Guía completa, límites del plan gratuito y solución de problemas:
+[`docs/apk.md`](docs/apk.md).
 
 ## Verificación
 

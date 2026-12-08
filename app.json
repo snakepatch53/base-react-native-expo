@@ -12,6 +12,7 @@
         },
         "android": {
             "package": "ec.edu.istsucua.app",
+            "versionCode": 1,
             "adaptiveIcon": {
                 "backgroundColor": "#009A22",
                 "foregroundImage": "./assets/images/adaptive-icon-foreground.png",

@@ -21,9 +21,13 @@ pnpm typecheck                # tsc --noEmit
 pnpm test                     # Jest + Testing Library
 pnpm check                    # typecheck + lint + format + tests
 pnpm doctor                   # expo-doctor
+pnpm eas:login                # EAS login (one time)
+pnpm eas:init                 # link project to Expo (one time per fork)
+pnpm build:apk                # APK in the EAS cloud
 ```
 
-Run `pnpm check` before declaring any task done.
+Run `pnpm check` before declaring any task done. Android APKs are built in the
+EAS cloud; do not require students to install Android Studio.
 
 ## Navigation & Routing
 
@@ -122,5 +126,5 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build (install `expo-dev-client` and add a development profile) or `pnpm build:apk` for a preview APK.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
