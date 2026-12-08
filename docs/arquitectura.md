@@ -65,6 +65,8 @@ src/
 │       ├── button.tsx
 │       ├── button.test.tsx
 │       ├── card.tsx
+│       ├── copy-button.tsx
+│       ├── copy-button.test.tsx
 │       ├── empty-state.tsx
 │       ├── text-field.tsx
 │       ├── text-field.test.tsx
@@ -251,7 +253,8 @@ La demo remota es independiente del login local. Está explicada en
 - [`docs/sqlite.md`](sqlite.md): tablas, migraciones y hooks de datos.
 - [`docs/estilos.md`](estilos.md): Tailwind/Uniwind, iconos y ubicación de componentes.
 - [`docs/testing.md`](testing.md): Jest, RNTL y mocking.
-- [`docs/apk.md`](apk.md): generar un APK con EAS Build en la nube.
+- [`docs/apk.md`](apk.md): guía simple para generar un APK con EAS Build.
+- [`docs/apk-avanzado.md`](apk-avanzado.md): perfiles, AAB, keystore y build local.
 
 ## Skills para agentes
 

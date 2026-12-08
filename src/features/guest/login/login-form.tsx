@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { useSignIn } from '@/hooks/guest/use-sign-in';
 import { Button } from '@/ui/common/button';
 import { Card } from '@/ui/common/card';
+import { CopyButton } from '@/ui/common/copy-button';
 import { TextField } from '@/ui/common/text-field';
 
 const demoAccounts = ['ana@istsucua.edu.ec', 'luis@istsucua.edu.ec', 'maria@istsucua.edu.ec'];
@@ -52,15 +53,34 @@ export function LoginForm() {
                 {loading ? 'Ingresando…' : 'Ingresar'}
             </Button>
 
-            <View className="gap-1 rounded-xl bg-surface p-3 dark:bg-white/5">
+            <View className="gap-2 rounded-xl bg-surface p-3 dark:bg-white/5">
                 <Text className="text-xs font-semibold text-ink-muted dark:text-ink-muted-dark">
-                    Cuentas demo · contraseña: demo123
+                    Cuentas demo
                 </Text>
+
                 {demoAccounts.map((account) => (
-                    <Text key={account} className="text-xs text-ink dark:text-ink-dark">
-                        {account}
-                    </Text>
+                    <View key={account} className="flex-row items-center justify-between gap-2">
+                        <Text
+                            className="flex-1 text-xs text-ink dark:text-ink-dark"
+                            numberOfLines={1}
+                        >
+                            {account}
+                        </Text>
+                        <CopyButton value={account} accessibilityLabel={`Copiar ${account}`} />
+                    </View>
                 ))}
+
+                <View className="mt-1 flex-row items-center justify-between gap-2 border-t border-black/5 pt-2 dark:border-white/10">
+                    <Text className="text-xs text-ink-muted dark:text-ink-muted-dark">
+                        Contraseña:{' '}
+                        <Text className="font-semibold text-ink dark:text-ink-dark">demo123</Text>
+                    </Text>
+                    <CopyButton
+                        value="demo123"
+                        accessibilityLabel="Copiar contraseña demo"
+                        sensitive
+                    />
+                </View>
             </View>
         </Card>
     );

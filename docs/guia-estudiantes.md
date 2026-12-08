@@ -173,7 +173,8 @@ El plan gratuito incluye **15 builds de Android al mes**, con cola de baja
 prioridad. Por eso: desarrolla con Expo Go o web y genera APK solo para la
 entrega. No lo dejes para el último momento.
 
-Guía completa: [`docs/apk.md`](apk.md).
+Guía paso a paso: [`docs/apk.md`](apk.md).
+Detalles técnicos: [`docs/apk-avanzado.md`](apk-avanzado.md).
 
 ---
 
@@ -219,6 +220,9 @@ Cuentas de prueba (contraseña `demo123`):
 - `ana@istsucua.edu.ec`
 - `luis@istsucua.edu.ec`
 - `maria@istsucua.edu.ec`
+
+En la pantalla de login puedes usar los botones **Copiar** para pegar el correo
+y la contraseña sin escribirlos.
 
 Funciona en Expo Go y en web. Guías completas:
 [`docs/sqlite.md`](sqlite.md), [`docs/arquitectura.md`](arquitectura.md) y

@@ -28,6 +28,7 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | React            | `19.3.0`                               |
 | Expo Router      | `58.0.34`                              |
 | expo-sqlite      | `58.0.18`                              |
+| expo-clipboard   | `58.0.4`                               |
 | expo-crypto      | `58.0.9`                               |
 | Uniwind          | `1.14.0`                               |
 | Tailwind CSS     | `4.3.5`                                |

@@ -30,7 +30,8 @@ y TypeScript.
 | [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia             | Intermedio        |
 | [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                      | Intermedio        |
 | [APIs](docs/api.md)                               | Cliente HTTP, TanStack Query, tokens y errores         | Intermedio        |
-| [APK / EAS Build](docs/apk.md)                    | Generar un APK en la nube y firmar la app              | Todos             |
+| [APK para estudiantes](docs/apk.md)               | Pasos simples para generar e instalar el APK           | Estudiantes       |
+| [APK avanzado](docs/apk-avanzado.md)              | Perfiles, AAB, keystore, variables y build local       | Docente           |
 | [Tests](docs/testing.md)                          | Jest, RNTL, ejemplos y mocking                         | Todos             |
 | [Versiones](docs/versions.md)                     | Matriz de versiones y proceso de upgrade               | Docente           |
 | [Perfil de VS Code](docs/vscode-perfil.md)        | Perfil, Cascadia Code y extensiones                    | Estudiantes       |
@@ -41,7 +42,8 @@ y TypeScript.
 - Crear una pantalla o desagregar una página → [Arquitectura](docs/arquitectura.md) + skill `add-feature`.
 - Tocar la base de datos → [SQLite](docs/sqlite.md) + skill `sqlite-migration`.
 - Consumir una API o login remoto → [APIs](docs/api.md).
-- Generar un APK para Android → [APK / EAS Build](docs/apk.md).
+- Generar un APK para Android → [APK para estudiantes](docs/apk.md). Detalles
+  técnicos en [APK avanzado](docs/apk-avanzado.md).
 - Login o sesión → [Estado](docs/estado.md) + skill `auth-session`.
 - Actualizar el SDK → [Versiones](docs/versions.md).
 
