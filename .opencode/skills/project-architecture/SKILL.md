@@ -13,6 +13,8 @@ tareas y demos de API. Antes de crear archivos, respeta estas reglas.
 - Expo SDK 58, React Native 0.88, React 19, TypeScript estricto.
 - Expo Router con `Stack.Protected` y JavaScript Tabs.
 - Uniwind + Tailwind CSS 4 (`className`, sin `StyleSheet`).
+- `clsx` + `tailwind-merge` en `src/lib/utils.ts` (`cn`) para clases
+  condicionales y conflictos.
 - SQLite con `expo-sqlite`; estado global con Zustand + `kv-store`.
 - APIs remotas con TanStack Query y un cliente `fetch` propio.
 - Tipografía Inter cargada con `expo-font`; usa `Text` de `@/ui/common/text`.
@@ -46,7 +48,9 @@ Se aplica a `hooks`, `ui`, `layout`, `components` y `features`.
 6. **Promoción:** si una pieza de `features` se usa en otra página, se mueve a
    `components`, `ui`, `layout` o `hooks`. No se duplica.
 7. **Estilos con `className`.** Tokens en `src/global.css` (`@theme`). No uses
-   `StyleSheet.create` ni hexadecimales fuera de `global.css`.
+   `StyleSheet.create` ni hexadecimales fuera de `global.css`. Para clases
+   condicionales o `className` externo usa `cn` de `@/lib/utils`; no concatenes
+   strings.
 8. **Tipografía:** usa `Text` de `@/ui/common/text`, que aplica `font-sans`
    (Inter). No importes `Text` desde `react-native`.
 9. **La pantalla no toca datos directamente.** Usa hooks: SQLite con
@@ -161,6 +165,7 @@ Ejemplo:
 - Composición reutilizable en 2+ páginas → `src/components/<ámbito>/<dominio>`.
 - Si solo lo usa una página → `src/features/<ámbito>/<ruta>`.
 - Para texto usa `Text` de `@/ui/common/text`, no el de `react-native`.
+- Usa `cn` de `@/lib/utils` para condicionales u overrides de clases.
 - Usa `className` y los tokens (`brand-green`, `brand-navy`, `surface`, `card`,
   `ink`, etc.).
 

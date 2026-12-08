@@ -161,6 +161,8 @@ prop `className`. No hay `StyleSheet.create` en el proyecto.
 - Tokens de la institución en `src/global.css` (`@theme`).
 - Tipografía **Inter** en `src/ui/common/text.tsx`; importa `Text` desde
   `@/ui/common/text`, no desde `react-native`.
+- Clases condicionales con `cn` (`clsx` + `tailwind-merge`) desde
+  `src/lib/utils.ts`.
 - Modo claro/oscuro con `dark:`.
 - Componentes de terceros con `withUniwind` (por ejemplo `SafeAreaView`).
 - Iconos con `<Icon name="..." />` (Ionicons tipados).

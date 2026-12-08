@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { Text } from '@/ui/common/text';
 import { Pressable } from 'react-native';
 
@@ -36,9 +37,14 @@ export function Button({
             onPress={onPress}
             disabled={disabled}
             accessibilityRole="button"
-            className={`flex-row items-center justify-center rounded-xl px-5 py-3 ${variants[variant]} ${disabled ? 'opacity-40' : ''} ${className}`}
+            className={cn(
+                'flex-row items-center justify-center rounded-xl px-5 py-3',
+                variants[variant],
+                disabled && 'opacity-40',
+                className,
+            )}
         >
-            <Text className={`text-sm font-semibold ${labels[variant]}`}>{children}</Text>
+            <Text className={cn('text-sm font-semibold', labels[variant])}>{children}</Text>
         </Pressable>
     );
 }

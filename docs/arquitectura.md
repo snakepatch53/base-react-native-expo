@@ -107,7 +107,8 @@ src/
 │
 ├── lib/                         # utilidades puras
 │   ├── crypto.ts                # hash SHA-256 con sal
-│   └── format.ts                # helpers de formato
+│   ├── format.ts                # helpers de formato
+│   └── utils.ts                 # cn (clsx + tailwind-merge)
 └── global.css                   # Tailwind + Uniwind + tokens
 ```
 

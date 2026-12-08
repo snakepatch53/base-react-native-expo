@@ -248,6 +248,8 @@ El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
 7. **Tipografía con Inter.** Importa `Text` desde `@/ui/common/text`, no desde
    `react-native`. El wrapper aplica la fuente y los pesos (`font-medium`,
    `font-semibold`, `font-bold`).
+8. **Clases condicionales con `cn`.** Importa `cn` desde `@/lib/utils` cuando
+   haya condiciones o un `className` externo. No concatenes strings.
 
 ---
 

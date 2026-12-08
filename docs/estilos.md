@@ -121,6 +121,60 @@ sistema (`fontsLoaded || fontError`), en vez de quedarse en blanco.
 3. Define otra familia en `@theme`, por ejemplo `--font-display: 'Manrope'`.
 4. Crea una clase o wrapper si esa familia debe aplicarse de forma global.
 
+## Combinar clases con `cn`
+
+`src/lib/utils.ts` exporta `cn`, que une **`clsx` + `tailwind-merge`**:
+
+```ts
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+    return twMerge(clsx(inputs));
+}
+```
+
+- `clsx` limpia valores falsy y acepta strings, arrays y objetos.
+- `tailwind-merge` resuelve conflictos: se queda con la última clase que gana.
+- Úsalo cuando un componente reciba `className` o tenga clases condicionales.
+
+```tsx
+import { cn } from '@/lib/utils';
+
+<View
+    className={cn(
+        'rounded-xl border p-4',
+        isActive && 'border-brand-green bg-brand-green-soft',
+        className,
+    )}
+/>;
+```
+
+Ejemplos:
+
+```ts
+cn('p-2', 'p-4'); // 'p-4'
+cn('bg-white', 'bg-surface'); // 'bg-surface'
+cn('text-sm', false && 'hidden', undefined); // 'text-sm'
+```
+
+No concatenes plantillas para clases condicionales:
+
+```tsx
+// Evítalo
+className={`p-4 ${isActive ? 'bg-brand-green-soft' : ''} ${className}`}
+
+// Mejor
+className={cn('p-4', isActive && 'bg-brand-green-soft', className)}
+```
+
+`tailwind-merge` 3.x soporta Tailwind v4 y los colores personalizados del
+`@theme` funcionan sin configuración extra. Si se agregan escalas personalizadas
+de spacing, font-size, etc., habría que extender su configuración.
+
+`prettier-plugin-tailwindcss` está configurado con `"tailwindFunctions": ["cn"]`,
+así que también ordena las clases dentro de `cn(...)`.
+
 ## Tokens de la marca
 
 Definidos en `src/global.css` dentro de `@theme`:
@@ -252,6 +306,8 @@ pelearse con Prettier. Con `editor.formatOnSave` y Prettier es suficiente.
    No lo ordenes a mano.
 5. Para props que no son `style` (colores de `TextInput`, íconos nativos), usa
    `*ClassName` con prefijo `accent-` o `useResolveClassNames`.
+6. **Usa `cn` para clases condicionales o cuando un componente reciba
+   `className`.** No concatenes strings con plantillas.
 
 ## Verificación
 

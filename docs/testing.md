@@ -96,7 +96,9 @@ src/
 │   └── client.test.ts
 ├── lib/
 │   ├── format.ts
-│   └── format.test.ts
+│   ├── format.test.ts
+│   ├── utils.ts
+│   └── utils.test.ts
 ├── ui/common/
 │   ├── button.tsx
 │   └── button.test.tsx
@@ -226,9 +228,9 @@ jest.mock('expo-sqlite', () => ({
 }));
 ```
 
-Los tests actuales cubren UI, helpers, el cliente HTTP y un hook de TanStack
-Query. Pruebas de integración con la base real se pueden agregar más adelante con
-una base en memoria o E2E.
+Los tests actuales cubren UI, helpers (`format` y `cn`), el cliente HTTP y un hook
+de TanStack Query. Pruebas de integración con la base real se pueden agregar más
+adelante con una base en memoria o E2E.
 
 ## Helpers compartidos
 

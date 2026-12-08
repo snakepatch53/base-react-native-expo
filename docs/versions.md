@@ -34,6 +34,8 @@ la tabla, no es un problema de la app: es un problema de entorno.
 | Zustand          | `5.1.0`                                |
 | TanStack Query   | `5.108.6`                              |
 | Inter (fuente)   | `@expo-google-fonts/inter` `0.4.2`     |
+| clsx             | `2.1.1`                                |
+| tailwind-merge   | `3.7.3`                                |
 | New Architecture | activada (obligatoria en SDK 58)       |
 | React Compiler   | activado (`experiments.reactCompiler`) |
 

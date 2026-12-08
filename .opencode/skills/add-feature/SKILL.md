@@ -83,6 +83,7 @@ Ejemplo real:
   aplica `font-sans` (Inter).
 - Usa `Button`, `TextField`, `Card`, `Avatar` y `EmptyState` de `@/ui/common`.
 - Iconos con `@/components/common/icon`.
+- Usa `cn` de `@/lib/utils` para clases condicionales o un `className` externo.
 - `className` y tokens (`brand-green`, `brand-navy`, `surface`, `card`, `ink`).
 - No uses `StyleSheet.create` ni hexadecimales.
 
