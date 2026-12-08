@@ -18,10 +18,12 @@ pnpm expo install <package>  # resolves SDK-compatible versions
 pnpm start                    # dev server
 pnpm lint                     # ESLint
 pnpm typecheck                # tsc --noEmit
+pnpm test                     # Jest + Testing Library
+pnpm check                    # typecheck + lint + format + tests
 pnpm doctor                   # expo-doctor
 ```
 
-Run lint and typecheck before declaring any task done.
+Run `pnpm check` before declaring any task done.
 
 ## Navigation & Routing
 
@@ -56,32 +58,51 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Architecture
 
-- Routes live only in `src/app`. `(guest)` is public, `(auth)` requires a
+- Routes live only in `src/app`. `(guest)` is public, `(session)` requires a
   session; access is enforced with `Stack.Protected`.
-- Domain code lives in `src/features/<domain>` (`components`, `hooks`, `db`).
-- Shared UI lives in `src/components/{ui,common,layout}`; utilities in
-  `src/lib`.
-- Do not duplicate `common`/`guest`/`auth` folders in every layer. Guest vs
-  auth is expressed by route groups.
+- The first split is the **access level**: `session` (authenticated), `guest`
+  (public) and `common` (shared). This applies to `hooks`, `ui`, `layout`,
+  `components` and `features`.
+- Domain/data layers stay global: `src/api` (HTTP), `src/db` (SQLite),
+  `src/stores` (Zustand) and `src/lib` (pure utilities).
+- Reusable presentation lives in `src/ui/<level>`, `src/layout/<level>` or
+  `src/components/<level>/<domain>`.
+- `src/features/<level>/<route>` is **page-local code only**: pieces used by one
+  page that are not reused. It mirrors the `app` route tree; `index` and `[id]`
+  folders match the route. It has no `common` level.
+- Promotion rule: when a second page needs a feature-local piece, move it to
+  `components`, `ui`, `layout` or `hooks`. Do not duplicate.
+- `session` is the authenticated access level; the local credential query lives
+  in `src/db/credentials.ts` (not `db/session.ts`) and the login hook in
+  `src/hooks/guest/use-sign-in.ts`.
 - Skills for agents: `project-architecture`, `add-feature`,
   `sqlite-migration`, `auth-session` (`.opencode/skills`).
 - Docs: `docs/arquitectura.md`
 
 ## State
 
-- Local screen state: `useState`.
+- Local page state: `useState`; if a page needs a local hook, put it in
+  `src/features/<level>/<route>/`.
 - Shared UI state: Zustand stores in `src/stores` (session). Always subscribe
   with selectors (`useStore((state) => state.x)`).
-- Persisted domain data: SQLite via the feature layer
-  (`src/features/*/db` + `src/features/*/hooks`).
-- Data access lives in feature hooks (`useUsers`, `useUser`, `useTasks`).
-  Screens should not import `expo-sqlite` or query the DB directly.
-- Docs: `docs/estado.md`
+- Persisted domain data: SQLite in `src/db/<domain>.ts`, consumed through
+  `src/hooks/<level>/<domain>/`.
+- Data access lives in hooks (`useUsers`, `useUser`, `useTasks`). Screens should
+  not import `expo-sqlite` or query the DB directly.
+- Remote data uses **TanStack Query** (`useQuery`/`useMutation`) via
+  `src/api/<domain>.ts` + `src/hooks/<level>/<domain>/`. The
+  `QueryClientProvider` is in the root layout; `src/api/client.ts` wraps `fetch`
+  with `ApiError`, timeout and optional Bearer token.
+- The remote API login (`stores/api-session.ts`) is a demo separate from the
+  local SQLite session; do not merge them.
+- Docs: `docs/estado.md` and `docs/api.md`
 
 ## Testing
 
 - Tests use **jest-expo**, **Jest 30** and **@testing-library/react-native 14**.
-- Colocate them in `__tests__/*-test.ts` or `__tests__/*-test.tsx`.
+- Colocate them in `__tests__/*-test.ts` or `__tests__/*-test.tsx`, following
+  the same layer/access rule as the code (`ui/common`, `api`, `hooks/session/...`,
+  `features/<level>/<route>`).
 - Cover pure logic and component behavior. `jest-expo` mocks native modules;
   mock `expo-sqlite` for data hooks.
 - Run `pnpm test` (or `pnpm check` for everything) before finishing.

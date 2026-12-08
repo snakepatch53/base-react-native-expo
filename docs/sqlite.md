@@ -8,12 +8,17 @@ Funciona en **Android, iOS, web y Expo Go**, sin backend ni configuración nativ
 | Archivo                          | Responsabilidad                                       |
 | -------------------------------- | ----------------------------------------------------- |
 | `src/db/migrations.ts`           | Esquema, versiones y datos de demostración            |
-| `src/features/users/db/users.ts` | Consultas de usuarios                                 |
-| `src/features/tasks/db/tasks.ts` | Consultas de tareas                                   |
-| `src/features/auth/db/auth.ts`   | Verificación de credenciales                          |
-| `src/features/*/hooks/`          | Hooks que consumen las consultas                      |
+| `src/db/users.ts`                | Consultas de usuarios                                 |
+| `src/db/tasks.ts`                | Consultas de tareas                                   |
+| `src/db/credentials.ts`          | Verificación local de credenciales                    |
+| `src/hooks/session/users/`       | Hooks de usuarios                                     |
+| `src/hooks/session/tasks/`       | Hooks de tareas                                       |
+| `src/hooks/guest/use-sign-in.ts` | Hook de login local                                   |
 | `metro.config.js`                | Soporte de SQLite en web (wasm + `SharedArrayBuffer`) |
 | `src/app/_layout.tsx`            | `SQLiteProvider` que abre la BD al iniciar            |
+
+Las consultas SQL viven siempre en `src/db`. Los hooks que las consumen viven en
+`src/hooks/<ámbito>/<dominio>`; las páginas no importan `expo-sqlite`.
 
 ## Tablas
 
@@ -40,15 +45,16 @@ tasks (
 
 1. `SQLiteProvider` abre `app.db` y ejecuta `migrateDbIfNeeded` una sola vez.
 2. Mientras carga, no renderiza los hijos.
-3. Las pantallas usan hooks de cada feature:
-    - `useUsers()` → lista de usuarios.
-    - `useUser(id)` → un usuario.
-    - `useTasks(userId)` → tareas y mutaciones.
-4. Las consultas SQL viven en `src/features/*/db` y devuelven tipos de
-   TypeScript, nunca filas crudas.
+3. Las pantallas usan hooks de la capa `hooks`:
+    - `useUsers()` → `hooks/session/users/use-users.ts`.
+    - `useUser(id)` → `hooks/session/users/use-user.ts`.
+    - `useTasks(userId)` → `hooks/session/tasks/use-tasks.ts`.
+    - `useSignIn()` → `hooks/guest/use-sign-in.ts`.
+4. Las consultas SQL viven en `src/db/*.ts` y devuelven tipos de TypeScript,
+   nunca filas crudas.
 
 ```tsx
-import { useTasks } from '@/features/tasks/hooks/use-tasks';
+import { useTasks } from '@/hooks/session/tasks/use-tasks';
 
 const { tasks, loading, error, addTask, toggleTask, removeTask } = useTasks(userId);
 ```
@@ -67,8 +73,9 @@ Para agregar una tabla:
 
 1. Sube `DATABASE_VERSION` en `src/db/migrations.ts`.
 2. Añade el bloque de la nueva versión.
-3. Crea el archivo de consultas en la feature correspondiente.
-4. Crea el hook que la consuma.
+3. Crea el archivo de consultas en `src/db/<dominio>.ts`.
+4. Crea el hook en `src/hooks/session/<dominio>/` (o `guest`/`common` si
+   corresponde).
 
 Las migraciones se ejecutan en orden y solo una vez por dispositivo. No borres
 ni reordenes las anteriores.
@@ -124,6 +131,9 @@ una API REST propia cuando necesites:
 - autenticación real;
 - reglas de negocio en el servidor;
 - respaldo centralizado.
+
+La base ya trae el cliente HTTP y TanStack Query listos; revisa
+[`docs/api.md`](api.md).
 
 ## Datos simples: `expo-sqlite/kv-store`
 

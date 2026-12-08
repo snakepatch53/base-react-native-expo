@@ -42,6 +42,38 @@ const icon = useResolveClassNames('text-ink-muted dark:text-ink-muted-dark') as 
 <SymbolView tintColor={icon.color} />;
 ```
 
+## Dónde vive un componente
+
+La primera división es el **ámbito de acceso**:
+
+```
+ui/
+├── session/      # primitivo exclusivo del área autenticada
+├── guest/        # primitivo exclusivo del área pública
+└── common/       # compartido
+
+layout/
+├── session/
+├── guest/
+└── common/
+
+components/
+├── session/      # componente reutilizable en 2+ páginas autenticadas
+├── guest/        # componente reutilizable en 2+ páginas públicas
+└── common/       # compartido
+```
+
+Regla rápida:
+
+- `ui` → primitivos visuales (`Button`, `TextField`, `Card`, `Avatar`).
+- `layout` → estructura de pantalla (`Screen`, `ScreenHeader`).
+- `components` → composiciones reutilizables (`Icon`, `ThemeToggle`, `TaskItem`).
+- `features/<ámbito>/<ruta>` → solo lo usa una página y no se reutiliza.
+- Si una pieza de `features` se usa en otra página, se mueve a `components`,
+  `ui`, `layout` o `hooks`.
+
+Detalles en [`docs/arquitectura.md`](arquitectura.md).
+
 ## Tokens de la marca
 
 Definidos en `src/global.css` dentro de `@theme`:
@@ -81,8 +113,8 @@ no dupliques lógica de tema en los componentes:
 
 El tema inicial sigue la apariencia del sistema (`userInterfaceStyle:
 "automatic"`). El proyecto incluye `ThemeToggle`
-(`src/components/theme-toggle.tsx`), que alterna claro → oscuro → sistema. En
-web está en la barra de navegación; en móvil, en las pantallas.
+(`src/components/common/theme-toggle.tsx`), que alterna claro → oscuro → sistema.
+En web está en la barra de navegación; en móvil, en las pantallas.
 
 Para cambiarlo desde código:
 
@@ -116,7 +148,7 @@ igual, con los mismos nombres.
 El proyecto tiene un wrapper que resuelve el color desde Uniwind:
 
 ```tsx
-import { Icon } from '@/components/icon';
+import { Icon } from '@/components/common/icon';
 
 <Icon name="camera" size={20} className="text-brand-navy dark:text-white" />;
 ```
@@ -141,7 +173,7 @@ Las barras de scroll del navegador están ocultas en `src/global.css` para
 mantener la ilusión de móvil.
 
 La barra de tabs también es única: es el `Tabs` de Expo Router (JavaScript) en
-`src/app/_layout.tsx`, así que los cambios aplican a web, iOS y Android.
+`src/app/(session)/_layout.tsx`, así que los cambios aplican a web, iOS y Android.
 
 Si una pantalla se ve mal solo en web, revisa que no dependa del ancho del
 viewport: diseña primero para móvil y ajusta con `web:` cuando haga falta.
@@ -180,8 +212,11 @@ pelearse con Prettier. Con `editor.formatOnSave` y Prettier es suficiente.
 pnpm typecheck
 pnpm lint
 pnpm format:check
+pnpm test
 pnpm web
 ```
+
+O todo junto con `pnpm check`.
 
 Si una clase no se aplica:
 

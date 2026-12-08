@@ -1,6 +1,6 @@
 import { ThemeToggle } from '@/components/common/theme-toggle';
-import { Screen } from '@/components/layout/screen';
-import { LoginForm } from '@/features/auth/components/login-form';
+import { LoginForm } from '@/features/guest/login/login-form';
+import { Screen } from '@/layout/common/screen';
 import { Image, ScrollView, Text, View } from 'react-native';
 
 export default function LoginScreen() {

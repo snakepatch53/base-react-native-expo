@@ -164,10 +164,36 @@ La app base maneja **usuarios, login y tareas** con SQLite. Es el patrón que
 deben seguir para guardar datos en el dispositivo, sin backend:
 
 - `src/db/migrations.ts`: esquema, migraciones y datos de ejemplo.
-- `src/features/users/db` y `src/features/tasks/db`: consultas tipadas.
-- `src/features/*/hooks`: carga, errores y mutaciones (`useUsers`, `useTasks`).
+- `src/db/users.ts` y `src/db/tasks.ts`: consultas tipadas.
+- `src/hooks/session/users` y `src/hooks/session/tasks`: carga, errores y
+  mutaciones (`useUsers`, `useTasks`).
+- `src/hooks/guest/use-sign-in.ts`: login local.
 - `src/stores/session.ts`: sesión global con Zustand + `kv-store`.
-- `src/app/(guest)/login.tsx` y `src/app/(auth)/`: rutas públicas y privadas.
+- `src/app/(guest)/login.tsx` y `src/app/(session)/`: rutas públicas y privadas.
+
+### Dónde va mi código
+
+La primera pregunta es el **ámbito**:
+
+- ¿Solo se usa con sesión? → `session`.
+- ¿Solo se usa sin sesión? → `guest`.
+- ¿Se comparte? → `common`.
+
+Después, la capa:
+
+- SQL → `src/db`.
+- HTTP → `src/api`.
+- Hook → `src/hooks/<ámbito>/<dominio>`.
+- Primitivo visual → `src/ui/<ámbito>`.
+- Estructura de pantalla → `src/layout/<ámbito>`.
+- Componente reutilizable en 2+ páginas → `src/components/<ámbito>/<dominio>`.
+- Solo lo usa una página → `src/features/<ámbito>/<ruta>`.
+
+Ejemplo: `UserCard` solo lo usa la lista de usuarios, así que vive en
+`src/features/session/users/index/user-card.tsx`. `TaskItem` lo usan dos
+páginas, así que vive en `src/components/session/tasks/task-item.tsx`.
+
+La guía completa está en [`docs/arquitectura.md`](arquitectura.md).
 
 Cuentas de prueba (contraseña `demo123`):
 
@@ -180,8 +206,9 @@ Funciona en Expo Go y en web. Guías completas:
 [`docs/estado.md`](estado.md).
 
 Para datos simples (tema, preferencias, sesión) usa `expo-sqlite/kv-store`. Si la
-app necesita compartir datos entre dispositivos, la API REST se desarrolla
-aparte.
+app necesita datos que viven en un servidor, la base ya incluye una capa con
+TanStack Query y un cliente HTTP en la tab **API**; revisa [`docs/api.md`](api.md)
+y el archivo `.env.example`.
 
 > La autenticación es una **demo local**. En una app real se valida en un
 > backend y las rutas también se protegen del lado del servidor.
@@ -214,7 +241,7 @@ El `slug` debe ser único: si dos estudiantes publican con el mismo, chocan.
    Librerías de terceros con código nativo (por ejemplo, mapas o pagos) no
    abrirán en Expo Go.
 4. **No subas `.env`.** Usa `.env.example` como plantilla.
-5. Antes de hacer commit: `pnpm typecheck && pnpm lint`.
+5. Antes de hacer commit: `pnpm check`.
 6. **Estilos con Tailwind.** Usa `className` y los tokens de
    `src/global.css`. No agregues `StyleSheet.create` ni hexadecimales sueltos.
    Guía: [`docs/estilos.md`](estilos.md).

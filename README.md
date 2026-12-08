@@ -21,23 +21,24 @@ y TypeScript.
 
 ## Documentación
 
-| Documento                                         | Qué encontrarás                                     | Para              |
-| ------------------------------------------------- | --------------------------------------------------- | ----------------- |
-| [Guía para estudiantes](docs/guia-estudiantes.md) | Instalación, ejecución, Expo Go y problemas comunes | Estudiantes       |
-| [Arquitectura](docs/arquitectura.md)              | Capas, rutas guest/auth, features y reglas          | Docente / agentes |
-| [Estilos](docs/estilos.md)                        | Uniwind, tokens, iconos, imports y modo oscuro      | Todos             |
-| [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia          | Intermedio        |
-| [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                   | Intermedio        |
-| [Tests](docs/testing.md)                          | Jest, RNTL, ejemplos y mocking                      | Todos             |
-| [Versiones](docs/versions.md)                     | Matriz de versiones y proceso de upgrade            | Docente           |
-| [Perfil de VS Code](docs/vscode-perfil.md)        | Perfil, Cascadia Code y extensiones                 | Estudiantes       |
+| Documento                                         | Qué encontrarás                                        | Para              |
+| ------------------------------------------------- | ------------------------------------------------------ | ----------------- |
+| [Guía para estudiantes](docs/guia-estudiantes.md) | Instalación, ejecución, Expo Go y problemas comunes    | Estudiantes       |
+| [Arquitectura](docs/arquitectura.md)              | Capas, ámbitos session/guest/common y features locales | Docente / agentes |
+| [Estilos](docs/estilos.md)                        | Uniwind, tokens, iconos, imports y modo oscuro         | Todos             |
+| [Estado](docs/estado.md)                          | `useState`, Zustand, sesión y persistencia             | Intermedio        |
+| [SQLite](docs/sqlite.md)                          | Tablas, migraciones, seed y hooks                      | Intermedio        |
+| [APIs](docs/api.md)                               | Cliente HTTP, TanStack Query, tokens y errores         | Intermedio        |
+| [Tests](docs/testing.md)                          | Jest, RNTL, ejemplos y mocking                         | Todos             |
+| [Versiones](docs/versions.md)                     | Matriz de versiones y proceso de upgrade               | Docente           |
+| [Perfil de VS Code](docs/vscode-perfil.md)        | Perfil, Cascadia Code y extensiones                    | Estudiantes       |
 
 **Rutas rápidas**
 
 - Primera vez → [Guía para estudiantes](docs/guia-estudiantes.md).
-- Crear una pantalla o CRUD → [Arquitectura](docs/arquitectura.md) + skill
-  `add-feature`.
+- Crear una pantalla o desagregar una página → [Arquitectura](docs/arquitectura.md) + skill `add-feature`.
 - Tocar la base de datos → [SQLite](docs/sqlite.md) + skill `sqlite-migration`.
+- Consumir una API o login remoto → [APIs](docs/api.md).
 - Login o sesión → [Estado](docs/estado.md) + skill `auth-session`.
 - Actualizar el SDK → [Versiones](docs/versions.md).
 
@@ -93,13 +94,16 @@ debería integrarse. También puedes ejecutar todo junto con `pnpm check`.
 ## Estructura
 
 ```
-src/app/          rutas: (guest) para login, (auth) para el resto
-src/features/     auth, users y tasks (components, hooks, db)
-src/components/   ui, layout y common (Icon, ThemeToggle)
-src/db/           SQLite: migraciones y datos de ejemplo
-src/stores/       estado global de UI (sesión con Zustand)
-src/hooks/        hooks compartidos
-src/lib/          utilidades (hash de contraseña)
+src/app/          rutas: (guest) público, (session) autenticado
+src/api/          cliente HTTP, TanStack Query y endpoints remotos
+src/db/           SQLite: migraciones, credenciales, usuarios y tareas
+src/hooks/        hooks por ámbito: session, guest y common
+src/ui/           primitivos visuales por ámbito
+src/layout/       estructura de pantalla por ámbito
+src/components/   componentes reutilizables por ámbito
+src/features/     código local de una página (replica las rutas)
+src/stores/       estado global de UI y sesión
+src/lib/          utilidades puras (hash, formato)
 src/global.css    Tailwind + Uniwind + tokens de la marca
 assets/           imágenes, iconos y splash
 docs/             documentación del proyecto
@@ -109,6 +113,38 @@ metro.config.js   Metro: SQLite en web + Uniwind
 
 `ios/` y `android/` no existen en el repositorio: se generan con Continuous
 Native Generation. No los crees ni los edites a mano.
+
+## Organización del código
+
+La primera división es el **ámbito de acceso**:
+
+| Ámbito    | Significado                     |
+| --------- | ------------------------------- |
+| `session` | Solo se usa con sesión iniciada |
+| `guest`   | Solo se usa sin sesión          |
+| `common`  | Se comparte entre ambos         |
+
+Después, la capa:
+
+- SQL → `src/db`.
+- HTTP → `src/api`.
+- Hook → `src/hooks/<ámbito>/<dominio>`.
+- Primitivo visual → `src/ui/<ámbito>`.
+- Estructura de pantalla → `src/layout/<ámbito>`.
+- Componente reutilizable en 2+ páginas → `src/components/<ámbito>/<dominio>`.
+- Solo lo usa una página → `src/features/<ámbito>/<ruta>`.
+
+`features` replica el árbol de `app`. Por ejemplo:
+
+```
+app/(session)/users/index.tsx   → features/session/users/index/
+app/(guest)/login.tsx           → features/guest/login/
+```
+
+Si una pieza de `features` se usa en otra página, se mueve a `components`, `ui`,
+`layout` o `hooks`. No se duplica.
+
+Detalles: [`docs/arquitectura.md`](docs/arquitectura.md).
 
 ## Estilos
 
@@ -134,7 +170,8 @@ Convenciones completas: [`docs/estilos.md`](docs/estilos.md).
 - `useState` para estado local de una pantalla.
 - **Zustand** para estado global de UI, en `src/stores` (ejemplo: la sesión).
   Siempre con selectores.
-- **SQLite** para datos persistentes del dominio.
+- **SQLite** para datos persistentes del dominio, en `src/db`.
+- **TanStack Query** para datos remotos, consumidos desde `src/hooks`.
 
 Guía completa: [`docs/estado.md`](docs/estado.md).
 
@@ -142,9 +179,11 @@ Guía completa: [`docs/estado.md`](docs/estado.md).
 
 La app incluye login local con SQLite:
 
-- `(guest)/login` y `(auth)` están separadas con `Stack.Protected`.
+- `(guest)/login` y `(session)` están separadas con `Stack.Protected`.
 - La sesión se guarda con Zustand + `expo-sqlite/kv-store`.
 - La contraseña se guarda como SHA-256 con sal.
+- La verificación de credenciales vive en `src/db/credentials.ts` y el hook de
+  login en `src/hooks/guest/use-sign-in.ts`.
 
 Cuentas de prueba (contraseña `demo123`):
 
@@ -162,9 +201,11 @@ Cuentas de prueba (contraseña `demo123`):
 La app maneja **usuarios** y **tareas** con `expo-sqlite`:
 
 - `src/db/migrations.ts`: esquema, migraciones y seed.
-- `src/features/users/db`: consultas de usuarios.
-- `src/features/tasks/db`: consultas de tareas.
-- `src/features/*/hooks`: carga, errores y mutaciones.
+- `src/db/credentials.ts`: verificación local de credenciales.
+- `src/db/users.ts`: consultas de usuarios.
+- `src/db/tasks.ts`: consultas de tareas.
+- `src/hooks/session/users` y `src/hooks/session/tasks`: carga, errores y
+  mutaciones.
 - `metro.config.js`: configuración necesaria para que SQLite funcione en web
   (wasm y `SharedArrayBuffer`).
 

@@ -34,8 +34,17 @@ Los tests viven junto al código, en `__tests__/`, con sufijo `-test.ts` o
 ```
 src/
 ├── lib/__tests__/format-test.ts
-└── components/ui/__tests__/button-test.tsx
+├── ui/common/__tests__/button-test.tsx
+├── api/__tests__/client-test.ts
+└── hooks/session/posts/__tests__/use-posts-test.tsx
 ```
+
+Sigue la misma regla que el código:
+
+- Un test de una capa global va en `api`, `db`, `hooks`, `ui`, `layout` o
+  `components`.
+- Un test de una página va en `features/<ámbito>/<ruta>/__tests__/`.
+- Un test de un helper puro va en `lib/__tests__/`.
 
 ## Ejemplo: función pura
 
@@ -70,11 +79,51 @@ it('responde al press', async () => {
 - Consulta por rol, label o texto: `getByRole`, `getByLabelText`, `getByText`.
 - `fireEvent.changeText` para inputs; `fireEvent.press` para botones.
 
+## Ejemplo: hook con TanStack Query
+
+`src/hooks/session/posts/__tests__/use-posts-test.tsx`:
+
+```tsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { renderHook, waitFor } from '@testing-library/react-native';
+
+const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0 } },
+});
+
+const { result } = await renderHook(() => usePosts(), {
+    wrapper: ({ children }) => (
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    ),
+});
+
+await waitFor(() => expect(result.current.isSuccess).toBe(true));
+```
+
+- Usa un `QueryClient` nuevo por test, con `retry: false`.
+- Mockea `fetch` con `jest.spyOn(globalThis, 'fetch')`.
+- Si el hook tiene `enabled: false`, comprueba `fetchStatus === 'idle'`.
+
+## Ejemplo: cliente HTTP
+
+`src/api/__tests__/client-test.ts` cubre URL, headers, `ApiError` y red.
+Puedes reutilizar este mock de respuesta:
+
+```ts
+function jsonResponse(body: unknown, status = 200) {
+    return {
+        ok: status >= 200 && status < 300,
+        status,
+        text: async () => JSON.stringify(body),
+    } as Response;
+}
+```
+
 ## Qué testear
 
 - Lógica pura y helpers (`src/lib`).
 - Componentes con props, estados y errores.
-- Hooks con dependencias mockeadas (`expo-sqlite`, `kv-store`).
+- Hooks con dependencias mockeadas (`expo-sqlite`, `kv-store`, `fetch`).
 - Reglas de negocio (validaciones, filtros, cálculos).
 
 No testees implementación interna ni hagas snapshots grandes: se rompen con
@@ -92,8 +141,9 @@ jest.mock('expo-sqlite', () => ({
 }));
 ```
 
-Los tests actuales cubren UI y helpers. Pruebas de integración con la base real
-se pueden agregar más adelante con una base en memoria o E2E.
+Los tests actuales cubren UI, helpers, el cliente HTTP y un hook de TanStack
+Query. Pruebas de integración con la base real se pueden agregar más adelante con
+una base en memoria o E2E.
 
 ## CI
 

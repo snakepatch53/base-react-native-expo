@@ -1,124 +1,112 @@
 ---
 name: add-feature
-description: Scaffold a new domain, screen or CRUD end-to-end in this Expo base (route group, feature folder, SQLite db + hook, Uniwind UI, tab registration, docs, checks). Use when adding a page, feature, or CRUD.
+description: Create a new page in this Expo base and decide what belongs in global layers (api, db, hooks, ui, layout, components) versus page-local features. Use when adding a screen, decomposing a page, or creating a new CRUD/API flow.
 ---
 
-# Agregar una feature
+# Agregar una página o feature local
 
 Antes de crear archivos, carga `project-architecture` y lee
-`docs/arquitectura.md`. Rutas relativas a la raíz del repo.
+`docs/arquitectura.md`. La regla es: **primero el ámbito de acceso, después el
+dominio**; y **reutilizable en capas globales, local de página en `features`**.
 
-## 1. Decide la ubicación
+## 1. Crea la ruta
 
-- ¿Necesita sesión? → `src/app/(auth)/`.
-- ¿Es pública? → `src/app/(guest)/`.
+- ¿Pública? → `src/app/(guest)/`.
+- ¿Requiere sesión? → `src/app/(session)/`.
 - ¿Debe ser una tab? → agrega `Tabs.Screen` en
-  `src/app/(auth)/_layout.tsx`.
-- ¿Es un detalle? → stack anidado, como `(auth)/users/_layout.tsx` +
+  `src/app/(session)/_layout.tsx`.
+- ¿Es un detalle? → stack anidado, como `(session)/users/_layout.tsx` +
   `users/[id].tsx`.
 
-No pongas componentes en `src/app`: todo `.tsx` ahí es una ruta.
+No pongas componentes, hooks ni lógica en `src/app`: todo `.tsx` ahí es una ruta.
 
-## 2. Datos: `features/<dominio>/db`
+## 2. Decide dónde va cada pieza
 
-Archivo: `src/features/<dominio>/db/<dominio>.ts`.
+| Pieza                                 | Destino                              |
+| ------------------------------------- | ------------------------------------ |
+| Consulta SQL                          | `src/db/<dominio>.ts`                |
+| Petición HTTP                         | `src/api/<dominio>.ts`               |
+| Hook de dominio/datos                 | `src/hooks/<ámbito>/<dominio>/`      |
+| Hook compartido                       | `src/hooks/common/`                  |
+| Primitivo visual                      | `src/ui/<ámbito>/`                   |
+| Estructura de pantalla                | `src/layout/<ámbito>/`               |
+| Componente reutilizable en 2+ páginas | `src/components/<ámbito>/<dominio>/` |
+| Solo lo usa esta página               | `src/features/<ámbito>/<ruta>/`      |
 
-```ts
-import type { SQLiteDatabase } from 'expo-sqlite';
+`<ámbito>` es `session`, `guest` o `common` (en `features` solo `session` y
+`guest`).
 
-export type Item = { id: number; title: string };
+## 3. Desagrega la página en `features`
 
-type ItemRow = { id: number; title: string };
+Solo si la ruta crece o tiene partes claras. Replica la ruta:
 
-export async function listItems(db: SQLiteDatabase): Promise<Item[]> {
-    return db.getAllAsync<ItemRow>('SELECT id, title FROM items ORDER BY id DESC');
-}
+| Ruta                                | Feature                             |
+| ----------------------------------- | ----------------------------------- |
+| `app/(session)/users/index.tsx`     | `features/session/users/index/`     |
+| `app/(session)/users/[id].tsx`      | `features/session/users/[id]/`      |
+| `app/(session)/my-tasks.tsx`        | `features/session/my-tasks/`        |
+| `app/(session)/api/posts/index.tsx` | `features/session/api/posts/index/` |
+| `app/(guest)/login.tsx`             | `features/guest/login/`             |
 
-export async function createItem(db: SQLiteDatabase, title: string): Promise<void> {
-    const trimmed = title.trim();
-    if (!trimmed) throw new Error('El título no puede estar vacío.');
-    await db.runAsync('INSERT INTO items (title) VALUES (?)', trimmed);
-}
+Dentro de la feature van archivos planos. No repitas `components/`, `hooks/` ni
+`db/` por cada página.
+
+```tsx
+// app/(session)/my-tasks.tsx
+import { Screen, ScreenHeader } from '@/layout/common/screen';
+import { ThemeToggle } from '@/components/common/theme-toggle';
+import { TaskForm } from '@/features/session/my-tasks/task-form';
+import { useTasks } from '@/hooks/session/tasks/use-tasks';
 ```
 
-Reglas:
+## 4. Promociona lo reutilizable
+
+Si otra página necesita una pieza de `features`:
+
+```
+features/<ámbito>/<ruta>/<pieza>
+        ↓
+components / ui / layout / hooks
+```
+
+Se **mueve**, no se duplica. Actualiza los imports.
+
+Ejemplo real:
+
+- `TaskForm` solo lo usa `my-tasks` → `features/session/my-tasks/task-form.tsx`.
+- `TaskItem` lo usan `my-tasks` y `users/[id]` →
+  `components/session/tasks/task-item.tsx`.
+
+## 5. Datos
+
+### SQLite
+
+```ts
+// src/db/items.ts
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+export async function listItems(db: SQLiteDatabase): Promise<Item[]> {
+    return db.getAllAsync<Item>('SELECT id, title FROM items ORDER BY id DESC');
+}
+```
 
 - Recibe `SQLiteDatabase`; no importes `useSQLiteContext` aquí.
 - Parámetros `?`/`$nombre`; nunca concatenes SQL.
 - Devuelve tipos de TypeScript, no filas crudas.
+- El hook va en `src/hooks/<ámbito>/<dominio>/`.
 - Si necesitas una tabla, usa la skill `sqlite-migration`.
 
-## 3. Hook: `features/<dominio>/hooks`
+### API
 
-Archivo: `src/features/<dominio>/hooks/use-<dominio>.ts`.
+- Cliente: `createApiClient` de `@/api/client`.
+- Endpoints y tipos: `src/api/<dominio>.ts`.
+- Hook: `src/hooks/<ámbito>/<dominio>/use-<dominio>.ts`.
+- La pantalla **no** llama `fetch` directamente.
+- Detalles en `docs/api.md`.
 
-```ts
-import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
-import { listItems, type Item } from '../db/<dominio>';
+## 6. Registra la tab
 
-export function useItems() {
-    const db = useSQLiteContext();
-    const [items, setItems] = useState<Item[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        let active = true;
-        listItems(db)
-            .then((rows) => active && setItems(rows))
-            .catch((cause) => active && setError(String(cause)))
-            .finally(() => active && setLoading(false));
-        return () => {
-            active = false;
-        };
-    }, [db]);
-
-    return { items, loading, error };
-}
-```
-
-- Maneja `loading`, `saving` y `error`.
-- Las mutaciones devuelven `boolean` y refrescan la lista.
-- No llames `setLoading(true)` sincrónicamente dentro del efecto
-  (`react-hooks/set-state-in-effect`). Usa estado derivado por parámetro si
-  depende de un id.
-- La pantalla no importa `expo-sqlite`.
-
-## 4. UI del dominio: `features/<dominio>/components`
-
-- Usa `Card`, `Button`, `TextField`, `Avatar`, `EmptyState` de
-  `@/components/ui`.
-- Iconos con `@/components/common/icon`.
-- `className` y tokens (`brand-green`, `brand-navy`, `surface`, `card`, `ink`).
-- No uses `StyleSheet.create` ni hexadecimales.
-
-## 5. Pantalla
-
-```tsx
-import { Screen, ScreenHeader } from '@/components/layout/screen';
-import { ThemeToggle } from '@/components/common/theme-toggle';
-import { useItems } from '@/features/<dominio>/hooks/use-<dominio>';
-
-export default function ItemsScreen() {
-    const { items, loading, error } = useItems();
-
-    return (
-        <Screen>
-            <ScreenHeader title="Items" subtitle="..." action={<ThemeToggle />} />
-            {/* ScrollView / lista */}
-        </Screen>
-    );
-}
-```
-
-- `Screen` y `ScreenHeader` ya respetan el tema.
-- Acciones en el header a la derecha (`ThemeToggle` u otra).
-- Para detalle, usa un header con botón atrás y `router.back()`.
-
-## 6. Registrar la tab
-
-En `src/app/(auth)/_layout.tsx`:
+En `src/app/(session)/_layout.tsx`:
 
 ```tsx
 <Tabs.Screen
@@ -140,8 +128,11 @@ Verifica que el nombre coincida con el archivo/carpeta de la ruta.
 pnpm typecheck
 pnpm lint
 pnpm format:check
+pnpm test
 pnpm doctor
 ```
+
+O todo junto con `pnpm check`.
 
 Prueba en web:
 
@@ -153,14 +144,18 @@ Prueba en web:
 ## No hagas
 
 - No metas lógica en `src/app`.
-- No dupliques carpetas `common`/`guest`/`auth` dentro de la feature.
+- No crees `features/<dominio>` como si fuera un dominio; `features` replica
+  páginas.
+- No dupliques una pieza local en otra página: promuévela.
 - No agregues `NativeTabs` ni `expo-router/ui`.
 - No instales `@expo/vector-icons`.
-- No dejes la pantalla importando queries SQL.
+- No dejes la pantalla importando `expo-sqlite` ni `fetch`.
 
 ## Referencias
 
 - `docs/arquitectura.md`
+- `docs/api.md`
 - `docs/sqlite.md`
 - `docs/estado.md`
 - `docs/estilos.md`
+- `docs/testing.md`

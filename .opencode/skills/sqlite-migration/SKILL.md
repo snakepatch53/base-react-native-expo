@@ -52,8 +52,9 @@ if (currentVersion < 3) {
 
 Luego:
 
-1. Crea `src/features/<dominio>/db/<dominio>.ts` con las consultas tipadas.
-2. Crea el hook en `src/features/<dominio>/hooks/`.
+1. Crea `src/db/<dominio>.ts` con las consultas tipadas.
+2. Crea el hook en `src/hooks/<ámbito>/<dominio>/` (`session`, `guest` o
+   `common`).
 3. Consume el hook desde la pantalla.
 4. Actualiza `docs/sqlite.md`.
 
@@ -96,7 +97,7 @@ if ((row?.count ?? 0) === 0) {
 2. **Base existente:** prueba con una base de la versión anterior; no debe
    perder datos ni fallar.
 3. Flujo de la app: listar, crear, editar, eliminar.
-4. `pnpm typecheck && pnpm lint && pnpm format:check && pnpm doctor`.
+4. `pnpm check`.
 5. `expo export --platform web`.
 
 ## Errores comunes
@@ -113,7 +114,11 @@ if ((row?.count ?? 0) === 0) {
 ## Referencias
 
 - `docs/sqlite.md`
+- `docs/arquitectura.md`
 - `src/db/migrations.ts`
-- `src/features/users/db/users.ts`
-- `src/features/tasks/db/tasks.ts`
-- `src/features/tasks/hooks/use-tasks.ts`
+- `src/db/users.ts`
+- `src/db/tasks.ts`
+- `src/db/credentials.ts`
+- `src/hooks/session/users/`
+- `src/hooks/session/tasks/`
+- `src/hooks/guest/use-sign-in.ts`
